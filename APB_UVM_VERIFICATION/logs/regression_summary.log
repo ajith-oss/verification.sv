@@ -1,0 +1,105 @@
+# 
+# +------------------------------------------------------------------------------------------------------------------+
+# |                                    PER-TEST CASE REGRESSION OUTPUT SUMMARY                                       |
+# +--------------+--------------+--------+--------------+------------+-----------+-----------+--------+----------------+
+# | Test Case    | Mode         | Writes | Read Matched | Mismatches | UVM_ERROR | UVM_FATAL | Status | Log File       |
+# +--------------+--------------+--------+--------------+------------+-----------+-----------+--------+----------------+
+# | WRITE_ONLY   | WRITE_ONLY   | 10     | 0            | 0          | 0         | 0         | PASS   | WRITE_ONLY.log |
+# | READ_ONLY    | READ_ONLY    | 0      | 10           | 0          | 0         | 0         | PASS   | READ_ONLY.log  |
+# | WR_RD        | WR_RD        | 10     | 10           | 0          | 0         | 0         | PASS   | WR_RD.log      |
+# | MIXED        | MIXED        | 7      | 3            | 0          | 0         | 0         | PASS   | MIXED.log      |
+# +--------------+--------------+--------+--------------+------------+-----------+-----------+--------+----------------+
+# Separate test case logs saved in: C:/CODING/APB_UVM_VERIFICATION/logs/
+# 
+# _tmp_merged_regression.ucdb
+# regression_cov_report.txt
+# QuestaSim-64 vcover 10.4e Coverage Utility 2016.04 Apr  9 2016
+# Start time: 14:58:12 on Dec 11,2026
+# vcover merge _tmp_merged_regression.ucdb _tmp_WRITE_ONLY.ucdb _tmp_READ_ONLY.ucdb _tmp_WR_RD.ucdb _tmp_MIXED.ucdb 
+# Merging file _tmp_WRITE_ONLY.ucdb
+# Merging file _tmp_READ_ONLY.ucdb
+# Merging file _tmp_WR_RD.ucdb
+# Merging file _tmp_MIXED.ucdb
+# Writing merged result to _tmp_merged_regression.ucdb
+# 
+# End time: 14:58:12 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Start time: 14:58:12 on Dec 11,2026
+# QuestaSim-64 vcover 10.4e Coverage Utility 2016.04 Apr  9 2016
+# vcover report -details -cvg -assert -directive -codeAll -file regression_cov_report.txt _tmp_merged_regression.ucdb 
+# End time: 14:58:12 on Dec 11,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# +--------------------------------------------------------------------------------------------------------------+
+# |                               UNIFIED UVM VERIFICATION COVERAGE SUMMARY                                      |
+# +--------------------------------------------------------------------------------------------------------------+
+# | 1. CODE COVERAGE (by file)                                                                                   |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | File               | Statement     | Branch        | Condition     | Expression    | FSM      | Toggle           |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | apb_agent.sv       | 80.0% (8/10)  | -             | -             | -             | -        | -                |
+# | apb_driver.sv      | 90.6% (29/32) | 37.5% (3/8)   | -             | -             | -        | -                |
+# | apb_dut.sv         | 100.0% (11/11) | 100.0% (5/5)  | 100.0% (2/2)  | -             | -        | 88.4% (23/26)    |
+# | apb_env.sv         | 77.7% (7/9)   | -             | -             | -             | -        | -                |
+# | apb_intf.sv        | 100.0% (23/23) | -             | -             | -             | -        | 88.4% (23/26)    |
+# | apb_monitor.sv     | 87.5% (21/24) | 50.0% (4/8)   | 100.0% (3/3)  | -             | -        | -                |
+# | apb_scoreboard.sv  | 77.7% (14/18) | 60.0% (3/5)   | 25.0% (1/4)   | -             | -        | -                |
+# | apb_sequence.sv    | 68.1% (30/44) | 25.7% (9/35)  | -             | -             | -        | -                |
+# | apb_sequence_item. | 7.9% (11/139) | 5.6% (10/178) | -             | -             | -        | -                |
+# | apb_sequencer.sv   | 50.0% (2/4)   | -             | -             | -             | -        | -                |
+# | apb_tb_top.sv      | 100.0% (10/10) | 100.0% (4/4)  | -             | -             | -        | 75.0% (3/4)      |
+# | apb_test.sv        | 80.3% (45/56) | 50.0% (4/8)   | -             | -             | -        | -                |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | TOTAL (All Files)  | 55.5% (211/380) | 16.7% (42/251) | 66.7% (6/9)   | -             | -        | 87.5% (49/56)    |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | 2. FUNCTIONAL COVERAGE (Covergroups)                                                                         |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | Covergroup / Coverpoint / Cross                   | Type       | Bins Hit  | % Covered    | Status           |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | /apb_tb_top_sv_unit/apb_monitor/apb_cg            | Covergroup | 26/26     | 100.0%       | Covered          |
+# | apb_cg::cp_addr                                   | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cp_write                                  | Coverpoint | 2/2       | 100.0%       | Covered          |
+# | apb_cg::cp_wdata                                  | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cp_rdata                                  | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cp_rw_trans                               | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cx_addr_rw                                | Cross      | 8/8       | 100.0%       | Covered          |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | 3. ASSERTION COVERAGE (SVA)                                                                                  |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | Assertion Name                            | Location                | Pass       | Fail       | Status       |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | assert__prdata_no_x                       | apb_intf.sv(124)        | 23         | 0          | PASS         |
+# | assert__pready_no_x                       | apb_intf.sv(116)        | 100        | 0          | PASS         |
+# | assert__for_write_no_x                    | apb_intf.sv(108)        | 150        | 0          | PASS         |
+# | assert__p_cntrl_no_x                      | apb_intf.sv(100)        | 204        | 0          | PASS         |
+# | assert__stable_access                     | apb_intf.sv(92)         | 100        | 0          | PASS         |
+# | assert__access_done                       | apb_intf.sv(84)         | 50         | 0          | PASS         |
+# | assert__hold_state                        | apb_intf.sv(76)         | 50         | 0          | PASS         |
+# | assert__setup_to_access                   | apb_intf.sv(68)         | 50         | 0          | PASS         |
+# | assert__setup_state                       | apb_intf.sv(60)         | 50         | 0          | PASS         |
+# | assert__penable_wo_pselx                  | apb_intf.sv(52)         | 100        | 0          | PASS         |
+# | assert__p_reset_idle                      | apb_intf.sv(44)         | 4          | 0          | PASS         |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | 4. COVER DIRECTIVES (SVA cover property)                                                                     |
+# +-------------------------------------------+-------------------------+--------------+--------------------------+
+# | Cover Directive Name                      | Location                | Hits         | Status                   |
+# +-------------------------------------------+-------------------------+--------------+--------------------------+
+# | cov_setup_access                          | apb_intf.sv(138)        | 50           | Covered                  |
+# | cov_pwrite                                | apb_intf.sv(146)        | 27           | Covered                  |
+# | cov_rd                                    | apb_intf.sv(154)        | 23           | Covered                  |
+# | cov_wait                                  | apb_intf.sv(161)        | 50           | Covered                  |
+# | cov_setup                                 | apb_intf.sv(168)        | 0            | ZERO                     |
+# | cov_idle                                  | apb_intf.sv(175)        | 50           | Covered                  |
+# +-------------------------------------------+-------------------------+--------------+--------------------------+
+# | 5. OVERALL SUMMARY                                                                                           |
+# +--------------------------------------------------------------------------------------------------------------+
+# | DUT (apb_dut.sv) Code    : Stmt=100.0% (11/11) | Branch=100.0% (5/5) | Cond=100.0% (2/2) | Toggle=88.4% (23/26) |
+# | Total Code Coverage      : 56.6% (All Files)                                                                 |
+# | Total Functional Coverage: 100.0% (Covergroup types: 1)                                                      |
+# | Total SVA Assertions     : 11 total, 0 failed                                                                |
+# | Total SVA Cover Directive: 83.3% (5/6 covered)                                                               |
+# | Detailed Report File     : regression_cov_report.txt                                                         |
+# +--------------------------------------------------------------------------------------------------------------+
+# 
+# 0
+# .main_pane.transcript.interior.cs.body.t

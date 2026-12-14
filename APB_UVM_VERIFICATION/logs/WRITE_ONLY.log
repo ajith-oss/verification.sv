@@ -1,0 +1,452 @@
+# ========================================================================
+#  TEST CASE : WRITE_ONLY
+# ========================================================================
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_test_tb "+WRITE_ONLY" 
+# Start time: 14:56:17 on Dec 11,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# 
+# Loading sv_std.std
+# Loading mtiUvm.uvm_pkg
+# Loading work.apb_tb_top_sv_unit(fast)
+# Loading work.apb_test_tb(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_monitor.sv(49): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(62): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(57): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(54): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(53): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(52): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(50): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(50): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(50): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(62): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(57): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(54): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(53): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(52): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(50): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(50): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(50): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(20): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(39): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(40): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(41): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(42): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(43): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(44): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(51): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(53): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# ** Warning: (vsim-8637) apb_driver.sv(54): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_tb_top_sv_unit::apb_driver File: apb_top.sv
+# Loading C:/questasim64_10.4e/uvm-1.1d\win64\uvm_dpi.dll
+# Sv_Seed = 259523337
+# ----------------------------------------------------------------
+# UVM-1.1d
+# (C) 2007-2013 Mentor Graphics Corporation
+# (C) 2007-2013 Cadence Design Systems, Inc.
+# (C) 2006-2013 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(215) @ 0: reporter [Questa UVM] QUESTA_UVM-1.2.3
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(217) @ 0: reporter [Questa UVM]  questa_uvm::init(+struct)
+# UVM_INFO @ 0: reporter [RNTST] Running test apb_write_only_test...
+# UVM_INFO apb_test.sv(57) @ 0: uvm_test_top [TEST] Mode selected: WRITE_ONLY
+# UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+# --------------------------------------------------------------
+# Name                       Type                    Size  Value
+# --------------------------------------------------------------
+# uvm_test_top               apb_write_only_test     -     @462 
+#   env                      apb_env                 -     @470 
+#     agy                    apb_agent               -     @482 
+#       drv                  apb_driver              -     @639 
+#         rsp_port           uvm_analysis_port       -     @656 
+#         seq_item_port      uvm_seq_item_pull_port  -     @647 
+#       mon                  apb_monitor             -     @622 
+#         mon_port           uvm_analysis_port       -     @630 
+#       seqr                 apb_sequencer           -     @499 
+#         rsp_export         uvm_analysis_export     -     @507 
+#         seq_item_export    uvm_seq_item_pull_imp   -     @613 
+#         arbitration_queue  array                   0     -    
+#         lock_queue         array                   0     -    
+#         num_last_reqs      integral                32    'd1  
+#         num_last_rsps      integral                32    'd1  
+#     scr                    apb_scoreboard          -     @490 
+#       scr_port             uvm_analysis_imp        -     @672 
+# --------------------------------------------------------------
+# 
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @688 
+#   paddr         integral           2     'b11 
+#   pwdata        integral           2     'b11 
+#   penable       integral           1     'h1  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h0  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 10: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x3, WDATA=0x3, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 45: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x3, PWRITE=1, WDATA=0x3, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 45: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x3 | WRITE=1 | WDATA=0x3 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @684 
+#   paddr            integral           2     'b11 
+#   pwdata           integral           2     'b11 
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @720 
+#   paddr         integral           2     'b10 
+#   pwdata        integral           2     'b0  
+#   penable       integral           1     'h1  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h1  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 45: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x2, WDATA=0x0, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 85: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x2, PWRITE=1, WDATA=0x0, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 85: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x2 | WRITE=1 | WDATA=0x0 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @716 
+#   paddr            integral           2     'b10 
+#   pwdata           integral           2     'b0  
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @728 
+#   paddr         integral           2     'b11 
+#   pwdata        integral           2     'b1  
+#   penable       integral           1     'h1  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h0  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 85: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x3, WDATA=0x1, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 125: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x3, PWRITE=1, WDATA=0x1, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 125: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x3 | WRITE=1 | WDATA=0x1 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @724 
+#   paddr            integral           2     'b11 
+#   pwdata           integral           2     'b1  
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @736 
+#   paddr         integral           2     'b11 
+#   pwdata        integral           2     'b0  
+#   penable       integral           1     'h0  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h1  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 125: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x3, WDATA=0x0, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 165: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x3, PWRITE=1, WDATA=0x0, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 165: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x3 | WRITE=1 | WDATA=0x0 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @732 
+#   paddr            integral           2     'b11 
+#   pwdata           integral           2     'b0  
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @744 
+#   paddr         integral           2     'b1  
+#   pwdata        integral           2     'b11 
+#   penable       integral           1     'h0  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h1  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 165: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x1, WDATA=0x3, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 205: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x1, PWRITE=1, WDATA=0x3, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 205: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x1 | WRITE=1 | WDATA=0x3 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @740 
+#   paddr            integral           2     'b1  
+#   pwdata           integral           2     'b11 
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @752 
+#   paddr         integral           2     'b1  
+#   pwdata        integral           2     'b0  
+#   penable       integral           1     'h0  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h1  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 205: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x1, WDATA=0x0, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 245: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x1, PWRITE=1, WDATA=0x0, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 245: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x1 | WRITE=1 | WDATA=0x0 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @748 
+#   paddr            integral           2     'b1  
+#   pwdata           integral           2     'b0  
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @760 
+#   paddr         integral           2     'b11 
+#   pwdata        integral           2     'b10 
+#   penable       integral           1     'h1  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h1  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 245: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x3, WDATA=0x2, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 285: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x3, PWRITE=1, WDATA=0x2, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 285: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x3 | WRITE=1 | WDATA=0x2 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @756 
+#   paddr            integral           2     'b11 
+#   pwdata           integral           2     'b10 
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @768 
+#   paddr         integral           2     'b0  
+#   pwdata        integral           2     'b10 
+#   penable       integral           1     'h1  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h1  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 285: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x0, WDATA=0x2, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 325: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x0, PWRITE=1, WDATA=0x2, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 325: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x0 | WRITE=1 | WDATA=0x2 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @764 
+#   paddr            integral           2     'b0  
+#   pwdata           integral           2     'b10 
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @776 
+#   paddr         integral           2     'b11 
+#   pwdata        integral           2     'b11 
+#   penable       integral           1     'h0  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h0  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 325: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x3, WDATA=0x3, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 365: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x3, PWRITE=1, WDATA=0x3, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 365: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x3 | WRITE=1 | WDATA=0x3 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @772 
+#   paddr            integral           2     'b11 
+#   pwdata           integral           2     'b11 
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# ----------------------------------------------
+# Name            Type               Size  Value
+# ----------------------------------------------
+# seqi            apb_sequence_item  -     @784 
+#   paddr         integral           2     'b11 
+#   pwdata        integral           2     'b1  
+#   penable       integral           1     'h1  
+#   pwrite        integral           1     'h1  
+#   pselx         integral           1     'h0  
+#   prdata        integral           2     'h0  
+#   pslave_error  integral           1     'h0  
+#   pready        integral           1     'h0  
+# ----------------------------------------------
+# UVM_INFO apb_driver.sv(31) @ 365: uvm_test_top.env.agy.drv [DRIVER] Driving to DUT: ADDR=0x3, WDATA=0x1, PWRITE=1
+# UVM_INFO apb_monitor.sv(67) @ 405: uvm_test_top.env.agy.mon [MONITOR] Sampled from DUT: ADDR=0x3, PWRITE=1, WDATA=0x1, RDATA=0x0
+# UVM_INFO apb_scoreboard.sv(19) @ 405: uvm_test_top.env.scr [SCOREBOARD] Transaction Received -> ADDR=0x3 | WRITE=1 | WDATA=0x1 | RDATA=0x0
+# -------------------------------------------------
+# Name               Type               Size  Value
+# -------------------------------------------------
+# apb_sequence_item  apb_sequence_item  -     @780 
+#   paddr            integral           2     'b11 
+#   pwdata           integral           2     'b1  
+#   penable          integral           1     'h1  
+#   pwrite           integral           1     'h1  
+#   pselx            integral           1     'h0  
+#   prdata           integral           2     'h0  
+#   pslave_error     integral           1     'h0  
+#   pready           integral           1     'h1  
+# -------------------------------------------------
+# apb_write_operation
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_objection.svh(1268) @ 425: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :   36
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [DRIVER]    10
+# [MONITOR]    10
+# [Questa UVM]     2
+# [RNTST]     1
+# [SCOREBOARD]    10
+# [TEST]     1
+# [TEST_DONE]     1
+# [UVMTOP]     1
+# ** Note: $finish    : C:/questasim64_10.4e/win64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 425 ns  Iteration: 54  Instance: /apb_test_tb
+# Break in Task uvm_pkg/uvm_root::run_test at C:/questasim64_10.4e/win64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh line 430
+# ========================================================================
+#  END OF TEST CASE : WRITE_ONLY  (Log saved: logs/WRITE_ONLY.log)
+# ========================================================================
+# End time: 14:56:44 on Dec 11,2026, Elapsed time: 0:00:27
+# Errors: 0, Warnings: 31

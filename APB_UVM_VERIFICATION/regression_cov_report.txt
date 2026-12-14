@@ -1,0 +1,2343 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: apb_agent.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           10         8         2      80.0
+
+================================Statement Details================================
+
+Statement Coverage for file apb_agent.sv --
+
+    1                                                class apb_agent extends uvm_agent;
+    2               1                    ***0***       `uvm_component_utils(apb_agent)
+    2               2                    ***0***     
+    2               3                          4     
+    3                                                  
+    4                                                  function new(string name="apb_agent",uvm_component parent=null);
+    5               1                          4         super.new(name,parent);
+    6                                                  endfunction
+    7                                                  apb_sequencer seqr;
+    8                                                  apb_monitor mon;
+    9                                                  apb_driver drv;
+    10                                                 function void build_phase(uvm_phase phase);
+    11              1                          4         super.build_phase(phase);
+    12              1                          4       seqr=apb_sequencer::type_id::create("seqr",this);
+    13              1                          4       mon=apb_monitor::type_id::create("mon",this);
+    14              1                          4       drv=apb_driver::type_id::create("drv",this);
+    15                                                 endfunction
+    16                                                 
+    17                                                 function void connect_phase(uvm_phase phase);
+    18              1                          4         super.connect_phase(phase);
+    19              1                          4         drv.seq_item_port.connect(seqr.seq_item_export);
+    20                                                 endfunction
+    21                                               endclass
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         0         0         0     100.0
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              0         0         0     100.0
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      0         0         0     100.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_agent.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =          0 
+Toggled Node Count   =          0 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =      100.0% (0 of 0 bins)
+
+=================================================================================
+=== File: apb_driver.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           32        29         3      90.6
+
+================================Statement Details================================
+
+Statement Coverage for file apb_driver.sv --
+
+    1                                                `define DRIVER_INTF viff.DRIVER.driver_cb
+    2                                                class apb_driver extends uvm_driver#(apb_sequence_item);
+    3               1                    ***0***       `uvm_component_utils(apb_driver)
+    3               2                    ***0***     
+    3               3                          4     
+    4                                                  function new(string name="apb_driver",uvm_component parent=null);
+    5               1                          4         super.new(name,parent);
+    6                                                  endfunction
+    7                                                
+    8                                                  apb_sequence_item tx;
+    9                                                  virtual apb_interface viff;
+    10                                                   function void build_phase(uvm_phase phase);
+    11              1                          4         super.build_phase(phase);
+    12                                                   
+    13                                                  if(!uvm_config_db#(virtual apb_interface)::get(this,"","vif",viff))
+    14              1                    ***0***           	`uvm_fatal(get_type_name(),"interface not set before doing set do get");
+    15                                                     
+    16                                                 endfunction
+    17                                                 
+    18                                                 virtual task run_phase(uvm_phase phase);
+    19                                                   if(viff.presetn==0)begin
+    20              1                          4           `DRIVER_INTF.pselx   <= 1'b0;
+    21              1                          4             `DRIVER_INTF.penable <= 1'b0;
+    22              1                          4             `DRIVER_INTF.paddr   <= '0;
+    23              1                          4             `DRIVER_INTF.pwdata  <= '0;
+    24              1                          4             `DRIVER_INTF.pwrite  <= 1'b0;
+    25                                                   end
+    26                                                       // Wait until reset is deasserted
+    27              1                          4             wait(viff.presetn === 1'b1);
+    28              1                          4         forever begin
+    29              1                         54         seq_item_port.get_next_item(tx);
+    30                                                      `uvm_info("DRIVER", $sformatf("Driving to DUT: ADDR=0x%0h, WDATA=0x%0h, PWRITE=%0b",
+    31              1                         50                       tx.paddr, tx.pwdata, tx.pwrite), UVM_LOW)
+    32              1                         50         driver_logic();
+    33              1                         50         seq_item_port.item_done();
+    34                                                   end
+    35                                                 endtask
+    36                                                     
+    37                                                 
+    38                                                 task driver_logic();
+    39              1                         50         @(`DRIVER_INTF);
+    40              1                         50           `DRIVER_INTF.penable<=0;
+    41              1                         50         `DRIVER_INTF.paddr<=tx.paddr;
+    42              1                         50         `DRIVER_INTF.pwdata<=tx.pwdata;
+    43              1                         50         `DRIVER_INTF.pwrite<=tx.pwrite;
+    44              1                         50         `DRIVER_INTF.pselx<=1'b1;
+    45              1                         50         @(`DRIVER_INTF);
+    46              1                         50             `DRIVER_INTF.penable <= 1'b1;
+    47                                               
+    48                                                       // Wait for slave pready
+    49              1                        100             do begin
+    50              1                        100               @(`DRIVER_INTF);
+    51                                                       end while (`DRIVER_INTF.pready !== 1'b1);
+    52                                                   
+    53              1                         50         tx.prdata=`DRIVER_INTF.prdata;
+    54              1                         50         tx.pslave_error=`DRIVER_INTF.pslave_error;
+    55              1                         50         tx.pready=`DRIVER_INTF.pready;
+    56              1                         50          `DRIVER_INTF.pselx   <= 1'b0;
+    57              1                         50             `DRIVER_INTF.penable <= 1'b0;
+    58                                                 endtask
+    59                                                   
+    60                                               endclass
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         8         3         5      37.5
+
+================================Branch Details================================
+
+Branch Coverage for file apb_driver.sv --
+
+------------------------------------IF Branch------------------------------------
+    13                                         4     Count coming in to IF
+    13              1                    ***0***        if(!uvm_config_db#(virtual apb_interface)::get(this,"","vif",viff))
+                                               4     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    14                                   ***0***     Count coming in to IF
+    14              1                    ***0***           	`uvm_fatal(get_type_name(),"interface not set before doing set do get");
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    19                                         4     Count coming in to IF
+    19              1                          4         if(viff.presetn==0)begin
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    31                                        50     Count coming in to IF
+    31              1                         50                       tx.paddr, tx.pwdata, tx.pwrite), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              0         0         0     100.0
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      0         0         0     100.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_driver.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =          0 
+Toggled Node Count   =          0 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =      100.0% (0 of 0 bins)
+
+=================================================================================
+=== File: apb_dut.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           11        11         0     100.0
+
+================================Statement Details================================
+
+Statement Coverage for file apb_dut.sv --
+
+    1                                                // Code your design here
+    2                                                module apb_slave (
+    3                                                      input  wire       pclk,
+    4                                                      input  wire       presetn,
+    5                                                      input  wire [1:0] paddr,
+    6                                                      input  wire [1:0] pwdata,
+    7                                                      input  wire       pselx,
+    8                                                      input  wire       penable,
+    9                                                      input  wire       pwrite,
+    10                                                     output reg  [1:0] prdata,
+    11                                                     output reg        pready,
+    12                                                     output wire       pslave_error
+    13                                                   );
+    14                                               
+    15                                                     // Simple 4-location memory
+    16                                                     reg [1:0] mem [0:3];
+    17                                               
+    18                                                     assign pslave_error = 1'b0; // No error
+    19                                               
+    20              1                        216           always @(posedge pclk or negedge presetn) begin
+    21                                                       if (!presetn) begin
+    22              1                          8               pready <= 1'b0;
+    23              1                          8               prdata <= 2'b00;
+    24              1                          8               mem[0] <= 2'b00;
+    25              1                          8               mem[1] <= 2'b00;
+    26              1                          8               mem[2] <= 2'b00;
+    27              1                          8               mem[3] <= 2'b00;
+    28                                                       end else begin
+    29                                                         // Ready during the Access phase (PSEL=1 and PENABLE=1)
+    30                                                         if (pselx && penable) begin
+    31              1                        100                 pready <= 1'b1;
+    32                                                           if (pwrite) begin
+    33                                                             // Write transfer
+    34              1                         54                   mem[paddr] <= pwdata;
+    35                                                           end else begin
+    36                                                             // Read transfer
+    37              1                         46                   prdata <= mem[paddr];
+    38                                                           end
+    39                                                         end else begin
+    40              1                        108                 pready <= 1'b0;
+    41                                                         end
+    42                                                       end
+    43                                                     end
+    44                                               
+    45                                                   endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         5         5         0     100.0
+
+================================Branch Details================================
+
+Branch Coverage for file apb_dut.sv --
+
+------------------------------------IF Branch------------------------------------
+    21                                       216     Count coming in to IF
+    21              1                          8             if (!presetn) begin
+    30              1                        100               if (pselx && penable) begin
+    39              1                        108               end else begin
+Branch totals: 3 hits of 3 branches = 100.0%
+
+------------------------------------IF Branch------------------------------------
+    32                                       100     Count coming in to IF
+    32              1                         54                 if (pwrite) begin
+    35              1                         46                 end else begin
+Branch totals: 2 hits of 2 branches = 100.0%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              2         2         0     100.0
+
+================================Condition Details================================
+
+Condition Coverage for file apb_dut.sv --
+
+----------------Focused Condition View-------------------
+Line       30 Item    1  (pselx && penable)
+Condition totals: 2 of 2 input terms covered = 100.0%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                     26        23         3      88.4
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_dut.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+          4                                presetn           0           3       50.00 
+         12                           pslave_error           0           0        0.00 
+
+Total Node Count     =         13 
+Toggled Node Count   =         11 
+Untoggled Node Count =          2 
+
+Toggle Coverage      =       88.4% (23 of 26 bins)
+
+=================================================================================
+=== File: apb_env.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                            9         7         2      77.7
+
+================================Statement Details================================
+
+Statement Coverage for file apb_env.sv --
+
+    1                                                class apb_env extends uvm_env;
+    2               1                    ***0***       `uvm_component_utils(apb_env)
+    2               2                    ***0***     
+    2               3                          4     
+    3                                                 
+    4                                                  function new(string name="apb_env",uvm_component parent=null);
+    5               1                          4         super.new(name,parent);
+    6                                                  endfunction
+    7                                                   apb_agent agy;
+    8                                                  apb_scoreboard scr;
+    9                                                  function void build_phase(uvm_phase phase);
+    10              1                          4         super.build_phase(phase);
+    11              1                          4       agy=apb_agent::type_id::create("agy",this);
+    12              1                          4       scr=apb_scoreboard::type_id::create("scr",this); 
+    13                                                 endfunction
+    14                                                 function void connect_phase(uvm_phase phase);
+    15              1                          4         super.connect_phase(phase);
+    16              1                          4         agy.mon.mon_port.connect(scr.scr_port);
+    17                                                 endfunction
+    18                                               endclass
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         0         0         0     100.0
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              0         0         0     100.0
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      0         0         0     100.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_env.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =          0 
+Toggled Node Count   =          0 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =      100.0% (0 of 0 bins)
+
+=================================================================================
+=== File: apb_intf.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           23        23         0     100.0
+
+================================Statement Details================================
+
+Statement Coverage for file apb_intf.sv --
+
+    1                                                interface apb_interface(input logic pclk,input logic presetn);
+    2                                                  logic [1:0] paddr;
+    3                                                  logic [1:0] pwdata;
+    4                                                  logic penable;
+    5                                                  logic pwrite;
+    6                                                  logic pselx;
+    7                                                  logic [1:0] prdata;
+    8                                                  logic pready;
+    9                                                  logic pslave_error;
+    10                                                 
+    11                                                 
+    12              1                          4       clocking driver_cb @(posedge pclk);
+    13                                                   default input #1 output #0;
+    14                                                   
+    15              1                         54         output paddr;
+    15              2                         54     
+    16              1                         54         output pwdata;
+    16              2                         54     
+    17              1                        154         output penable;
+    17              2                        154     
+    18              1                         54         output pwrite;
+    18              2                         54     
+    19              1                        104         output pselx;
+    19              2                        104     
+    20              1                          4         input prdata;
+    21              1                          4         input pready;
+    22              1                          4         input pslave_error;
+    23                                                 endclocking
+    24                                                 
+    25              1                          4       clocking monitor_cb @(posedge pclk);
+    26                                                   default input #1 output #0;
+    27              1                          4       input paddr;
+    28              1                          4         input pwdata;
+    29              1                          4         input penable;
+    30              1                          4         input pwrite;
+    31              1                          4         input prdata;
+    32              1                          4         input pselx;
+    33              1                          4         input pready;
+    34              1                          4         input pslave_error;
+    35                                                 endclocking
+    36                                                 
+    37                                                 modport DRIVER(clocking driver_cb,input pclk,presetn);
+    38                                                   modport MONITOR(clocking monitor_cb,input pclk,presetn);
+    39                                               
+    40                                                    property p_reset_idle;
+    41                                               	    @(posedge pclk)
+    42                                               	    (!presetn)|=>(!pselx && !penable);
+    43                                                   endproperty
+    44                                                   assert property(p_reset_idle)
+    45                                                   else $error("[SVA FAIL][time=%0t] pselx=%0d penable=%0d" ,$time,pselx,penable);
+    46                                               
+    47                                                   property penable_wo_pselx;
+    48                                               	    @(posedge pclk)
+    49                                               	    disable iff (!presetn)
+    50                                               	    (penable) |-> (pselx);
+    51                                                   endproperty
+    52                                                   assert property(penable_wo_pselx)
+    53                                                   else $error("[SVA FAIL] penable is 1 without pselx at %0t",$time);
+    54                                               
+    55                                                   property setup_state;
+    56                                               	    @(posedge pclk)
+    57                                               	    disable iff(!presetn)
+    58                                               	    $rose(pselx) |-> !penable;
+    59                                                   endproperty
+    60                                                   assert property(setup_state)
+    61                                                   else $error("[SVA FAIL] penable is high in setup state at %0t",$time);
+    62                                               
+    63                                                   property setup_to_access;
+    64                                               	    @(posedge pclk)
+    65                                               	    disable iff(!presetn)
+    66                                               	    (pselx && !penable)|=>(pselx && penable);
+    67                                                   endproperty
+    68                                                   assert property(setup_to_access)
+    69                                                   else $error("[SVA FAILS] NO TRANSITION BETWEEN SETUP AND ACCESS STATE AT %0t",$time);
+    70                                               
+    71                                                   property hold_state;
+    72                                               	    @(posedge pclk)
+    73                                               	    disable iff(!presetn)
+    74                                               	    (pselx && penable && !pready)|=>(pselx && penable);
+    75                                                   endproperty
+    76                                                   assert property(hold_state)
+    77                                                   else $error("[SVA FAIL] NO WAIT STATE AT %0t",$time);
+    78                                               
+    79                                                   property access_done;
+    80                                               	    @(posedge pclk)
+    81                                               	    disable iff(!presetn)
+    82                                               	    (pselx && penable && pready)|=> (!penable);
+    83                                                   endproperty
+    84                                                   assert property(access_done)
+    85                                                   else $error("[SVA FAIL] AFTER COMPLETION OF DATA PENABLE STILL HIGH AT %0t",$time);
+    86                                               
+    87                                                   property stable_access;
+    88                                               	    @(posedge pclk)
+    89                                               	    disable iff(!presetn)
+    90                                               	    (pselx && (!penable||!pready))|=>($stable(paddr) && $stable(pwrite) && (!pwrite|| $stable(pwdata)));
+    91                                                   endproperty
+    92                                                   assert property(stable_access)
+    93                                                   else $error("[SVA FAIL] SIGNALS CHANGING DURING THE ACCESS STATE %0t",$time);
+    94                                               
+    95                                                   property p_cntrl_no_x;
+    96                                               	    @(posedge pclk)
+    97                                               	    disable iff(!presetn)
+    98                                               	    !$isunknown({pselx,penable});
+    99                                                   endproperty
+    100                                                  assert property(p_cntrl_no_x)
+    101                                                  else $error ("[SVA FAIL] SIGNAL HAS SOME UNKNOWN VALUES AT %0t",$time);
+    102                                              
+    103                                                  property for_write_no_x;
+    104                                              	    @(posedge pclk)
+    105                                              	    disable iff(!presetn)
+    106                                              	    (pselx)|->(!$isunknown({paddr,pwrite})) &&(!pwrite|| !$isunknown({pwdata}));
+    107                                                  endproperty
+    108                                                  assert property(for_write_no_x)
+    109                                                  else $error("[SVA FAIL] WHILE PSELX IS HIGH PADDR|PWRITE|PWDATA IS UNKONOWN AT %0t",$time);
+    110                                              
+    111                                                  property pready_no_x;
+    112                                              	    @(posedge pclk)
+    113                                              	    disable iff(!presetn)
+    114                                              	    (pselx && penable)|->(!$isunknown({pready}));
+    115                                                  endproperty
+    116                                                  assert property(pready_no_x)
+    117                                                  else $error("[SVA FAIL] pready is unknown during access state at %0t",$time);
+    118                                              
+    119                                                  property prdata_no_x;
+    120                                              	    @(posedge pclk)
+    121                                              	    disable iff(!presetn)
+    122                                              	    (pselx && penable && pready && !pwrite) |->!$isunknown({prdata});
+    123                                                  endproperty
+    124                                                  assert property(prdata_no_x)
+    125                                                  else $error("[SVA FAIL] prdata is unknown at read completion at %0t",$time);
+    126                                              
+    127                                                /* property presetn_no_x;
+    128                                              	    @(posedge pclk)
+    129                                              	    (!presetn) |->!$isunknown({pselx,penable});
+    130                                                  endproperty
+    131                                                  assert property(presetn_no_x)
+    132                                                  else $error("[SVA FAIL] signal is unknown during presetn at %0t",$time);*/
+    133                                                 property p_cov_setup_access;
+    134                                              	   @(posedge pclk)
+    135                                              	   disable iff(!presetn)
+    136                                              	   (pselx && !penable) ##1 (pselx && penable);
+    137                                                 endproperty
+    138                                                 cov_setup_access:cover property(p_cov_setup_access);
+    139                                              
+    140                                                 property p_cov_pwrite_wait;
+    141                                              	   @(posedge pclk)
+    142                                              	   disable iff(!presetn)
+    143                                              	   (pselx && pwrite && !penable)                       
+    144                                                    ##1 (pselx && pwrite && penable && !pready)[*1:$]##1 (pselx && pwrite && penable && pready);  
+    145                                                 endproperty
+    146                                                 cov_pwrite:cover property(p_cov_pwrite_wait);
+    147                                              
+    148                                                 property p_cov_rd_wait;
+    149                                              	   @(posedge pclk)
+    150                                              	   disable iff(!presetn)
+    151                                              	   (pselx && !pwrite && !penable)                         
+    152                                                  ##1 (pselx && !pwrite && penable && !pready)[*1:$] ##1 (pselx && !pwrite && penable && pready);     
+    153                                                 endproperty
+    154                                                 cov_rd:cover property(p_cov_rd_wait);
+    155                                              
+    156                                                 property p_cov_wait_state;
+    157                                              	   @(posedge pclk)
+    158                                              	   disable iff(!presetn)
+    159                                              	   (pselx && !penable) ##1 (pselx && penable && !pready) [*1:$] ##1 (pselx && penable && pready);
+    160                                                 endproperty
+    161                                                 cov_wait:cover property(p_cov_wait_state);
+    162                                              
+    163                                                 property p_cov_after_access_setup_state;
+    164                                              	   @(posedge pclk)
+    165                                              	   disable iff(!presetn)
+    166                                              	   (pselx && penable && pready) ##1 (pselx && !penable);
+    167                                                 endproperty
+    168                                                 cov_setup:cover property( p_cov_after_access_setup_state);
+    169                                              
+    170                                                 property p_cov_after_access_idle_state;
+    171                                              	   @(posedge pclk)
+    172                                              	   disable iff(!presetn)
+    173                                              	   (pselx && penable && pready) ##1 (!pselx && !penable);
+    174                                                 endproperty
+    175                                                 cov_idle:cover property( p_cov_after_access_idle_state);
+    176                                              
+    177                                              
+    178                                              
+    179                                              
+    180                                              
+    181                                              
+    182                                              endinterface
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         0         0         0     100.0
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              0         0         0     100.0
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                     26        23         3      88.4
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_intf.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+          1                                presetn           0           3       50.00 
+          9                           pslave_error           0           0        0.00 
+
+Total Node Count     =         13 
+Toggled Node Count   =         11 
+Untoggled Node Count =          2 
+
+Toggle Coverage      =       88.4% (23 of 26 bins)
+
+=================================================================================
+=== File: apb_monitor.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           24        21         3      87.5
+
+================================Statement Details================================
+
+Statement Coverage for file apb_monitor.sv --
+
+    1                                                `define MONITOR_INTF viff.MONITOR.monitor_cb
+    2                                                class apb_monitor extends uvm_monitor;
+    3               1                    ***0***       `uvm_component_utils(apb_monitor)
+    3               2                    ***0***     
+    3               3                          4     
+    4                                                  apb_sequence_item tx;
+    5                                                 virtual apb_interface viff;
+    6                                                  uvm_analysis_port #(apb_sequence_item) mon_port;
+    7                                                    function void build_phase(uvm_phase phase);
+    8               1                          4         super.build_phase(phase);
+    9                                                     if(!uvm_config_db#(virtual apb_interface)::get(this,"","vif",viff))
+    10              1                    ***0***           	`uvm_error(get_type_name(),"interface not set before doing set do get")
+    11                                               endfunction
+    12                                               
+    13                                                       	covergroup apb_cg;
+    14                                               		option.per_instance=1;
+    15                                               		cp_addr : coverpoint tx.paddr {bins a[]={[0:3]};}
+    16                                               		cp_write : coverpoint tx.pwrite {bins WR={1}; bins RD={0};}
+    17                                               
+    18                                               		cp_wdata:coverpoint tx.pwdata iff (tx.pwrite) {bins d[]={[0:3]};}
+    19                                               		cp_rdata:coverpoint tx.prdata iff (!tx.pwrite) {bins d[]={[0:3]};}
+    20                                               
+    21                                               	//	cp_err:coverpoint tx.pslave_error {bins OK ={0}; bins ERR={1};}
+    22                                               
+    23                                               		 cp_rw_trans: coverpoint tx.pwrite {
+    24                                                         bins wr_to_wr = (1 => 1);
+    25                                                         bins wr_to_rd = (1 => 0);
+    26                                                         bins rd_to_wr = (0 => 1);
+    27                                                         bins rd_to_rd = (0 => 0);
+    28                                                       }
+    29                                               		
+    30                                               		cx_addr_rw : cross cp_addr,cp_write;
+    31                                               
+    32                                               	endgroup
+    33                                               	function new(string name ,uvm_component parent);
+    34              1                          4         super.new(name,parent);
+    35              1                          4           mon_port = new("mon_port", this);
+    36              1                          4             apb_cg=new();
+    37                                                 endfunction
+    38                                               
+    39                                               	 
+    40                                                 
+    41                                                 task run_phase(uvm_phase phase);
+    42              1                          4         forever begin
+    43              1                         54     	    tx=new();
+    44              1                         54               monitor_logic();
+    45                                                       end
+    46                                                     endtask
+    47                                                  task monitor_logic();
+    48              1                        208     	   	do begin
+    49              1                        212            @(`MONITOR_INTF);
+    50                                               end while(!(`MONITOR_INTF.pselx && `MONITOR_INTF.penable && `MONITOR_INTF.pready)); 
+    51                                                
+    52              1                         50         tx.paddr=`MONITOR_INTF.paddr;
+    53              1                         50         tx.pwrite=`MONITOR_INTF.pwrite;
+    54              1                         50         tx.pwdata=`MONITOR_INTF.pwdata;
+    55              1                         50         tx.penable=`MONITOR_INTF.penable;
+    56                                                   if(!tx.pwrite) begin
+    57              1                         23     	    tx.prdata=`MONITOR_INTF.prdata;
+    58                                                   end else begin
+    59              1                         27     	    tx.prdata='0;
+    60                                                   end
+    61              1                         50         tx.pready=`MONITOR_INTF.pready;
+    62              1                         50         tx.pslave_error=`MONITOR_INTF.pslave_error;
+    63                                                 
+    64                                                   
+    65                                                   
+    66                                                    `uvm_info("MONITOR", $sformatf("Sampled from DUT: ADDR=0x%0h, PWRITE=%0b, WDATA=0x%0h, RDATA=0x%0h",
+    67              1                         50                     tx.paddr, tx.pwrite, tx.pwdata, tx.prdata), UVM_LOW)
+    68              1                         50     		  apb_cg.sample();
+    69              1                         50         mon_port.write(tx);
+    70                                                 endtask
+    71                                               endclass
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         8         4         4      50.0
+
+================================Branch Details================================
+
+Branch Coverage for file apb_monitor.sv --
+
+------------------------------------IF Branch------------------------------------
+    9                                          4     Count coming in to IF
+    9               1                    ***0***          if(!uvm_config_db#(virtual apb_interface)::get(this,"","vif",viff))
+                                               4     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    10                                   ***0***     Count coming in to IF
+    10              1                    ***0***           	`uvm_error(get_type_name(),"interface not set before doing set do get")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    56                                        50     Count coming in to IF
+    56              1                         23         if(!tx.pwrite) begin
+    58              1                         27         end else begin
+Branch totals: 2 hits of 2 branches = 100.0%
+
+------------------------------------IF Branch------------------------------------
+    67                                        50     Count coming in to IF
+    67              1                         50                     tx.paddr, tx.pwrite, tx.pwdata, tx.prdata), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              3         3         0     100.0
+
+================================Condition Details================================
+
+Condition Coverage for file apb_monitor.sv --
+
+----------------Focused Condition View-------------------
+Line       50 Item    1  ~(viff.MONITOR.monitor_cb.pselx && viff.MONITOR.monitor_cb.penable && viff.MONITOR.monitor_cb.pready)
+Condition totals: 3 of 3 input terms covered = 100.0%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      0         0         0     100.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_monitor.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =          0 
+Toggled Node Count   =          0 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =      100.0% (0 of 0 bins)
+
+=================================================================================
+=== File: apb_scoreboard.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           18        14         4      77.7
+
+================================Statement Details================================
+
+Statement Coverage for file apb_scoreboard.sv --
+
+    1                                                class apb_scoreboard extends uvm_scoreboard;
+    2               1                    ***0***       `uvm_component_utils(apb_scoreboard)
+    2               2                    ***0***     
+    2               3                          4     
+    3                                                 
+    4                                                  uvm_analysis_imp #(apb_sequence_item,apb_scoreboard) scr_port;
+    5                                                
+    6                                                  bit [7:0] mem [7:0];
+    7                                                   apb_sequence_item apb_queue[$];
+    8                                                  apb_sequence_item pkt;
+    9                                                  function new(string name="apb_scoreboard",uvm_component parent=null);
+    10              1                          4         super.new(name,parent);
+    11                                                 endfunction
+    12                                                  function void build_phase(uvm_phase phase);
+    13              1                          4             super.build_phase(phase);
+    14                                                 
+    15              1                          4             scr_port = new("scr_port", this);
+    16                                                     endfunction
+    17                                                  virtual function void write(apb_sequence_item pkt);
+    18                                                       `uvm_info("SCOREBOARD", $sformatf("Transaction Received -> ADDR=0x%0h | WRITE=%0b | WDATA=0x%0h | RDATA=0x%0h",
+    19              1                         50                       pkt.paddr, pkt.pwrite, pkt.pwdata, pkt.prdata), UVM_LOW)
+    20                                                    
+    21              1                         50         apb_queue.push_front(pkt);
+    22                                                  endfunction
+    23                                                
+    24                                                 virtual task run_phase(uvm_phase phase);
+    25              1                          4         forever begin
+    26              1                         54           wait(apb_queue.size()>0);
+    27              1                         50         pkt=apb_queue.pop_back();
+    28              1                         50           pkt.print();
+    29                                                     if(pkt.pwrite==1 && pkt.penable==1) begin
+    30              1                         27             mem[pkt.paddr]=pkt.pwdata;
+    31              1                         27             $display("apb_write_operation");
+    32                                                   end
+    33                                                     else begin
+    34                                                       if(mem[pkt.paddr]==pkt.prdata && pkt.penable==1)
+    35                                                         begin
+    36              1                         23                 $display("apb_read_operation_matched");
+    37              1                         23                   $display("FOR ADDRESS=%d,golden_dut_data=%d,Real_dut_data=%d",pkt.paddr,mem[pkt.paddr],pkt.prdata);
+    38                                                         end
+    39                                                       else
+    40                                                         begin
+    41              1                    ***0***                 $display("apb_read_opearation_not_matched");
+    42              1                    ***0***                               $display("FOR ADDRESS=%d,golden_dut_data=%d,Real_dut_data=%d",pkt.paddr,mem[pkt.paddr],pkt.prdata);
+    43                                                         end
+    44                                                     end
+    45                                                   end
+    46                                                 endtask
+    47                                               endclass
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         5         3         2      60.0
+
+================================Branch Details================================
+
+Branch Coverage for file apb_scoreboard.sv --
+
+------------------------------------IF Branch------------------------------------
+    19                                        50     Count coming in to IF
+    19              1                         50                       pkt.paddr, pkt.pwrite, pkt.pwdata, pkt.prdata), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    29                                        50     Count coming in to IF
+    29              1                         27           if(pkt.pwrite==1 && pkt.penable==1) begin
+    34              1                         23             if(mem[pkt.paddr]==pkt.prdata && pkt.penable==1)
+    39              1                    ***0***             else
+Branch totals: 2 hits of 3 branches = 66.6%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              4         1         3      25.0
+
+================================Condition Details================================
+
+Condition Coverage for file apb_scoreboard.sv --
+
+----------------Focused Condition View-------------------
+Line       29 Item    1  ((this.pkt.pwrite == 1) && (this.pkt.penable == 1))
+Condition totals: 1 of 2 input terms covered = 50.0%
+
+               Input Term   Covered  Reason for no coverage   Hint
+              -----------  --------  -----------------------  --------------
+   (this.pkt.pwrite == 1)         Y
+  (this.pkt.penable == 1)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target                 Non-masking condition(s)      
+ ---------  ---------  --------------------       -------------------------     
+  Row   1:          3  (this.pkt.pwrite == 1)_0   -                             
+  Row   2:          3  (this.pkt.pwrite == 1)_1   (this.pkt.penable == 1)       
+  Row   3:    ***0***  (this.pkt.penable == 1)_0  (this.pkt.pwrite == 1)        
+  Row   4:          3  (this.pkt.penable == 1)_1  (this.pkt.pwrite == 1)        
+
+----------------Focused Condition View-------------------
+Line       34 Item    1  ((this.mem[this.pkt.paddr] == this.pkt.prdata) && (this.pkt.penable == 1))
+Condition totals: 0 of 2 input terms covered = 0.0%
+
+                                     Input Term   Covered  Reason for no coverage   Hint
+                                    -----------  --------  -----------------------  --------------
+  (this.mem[this.pkt.paddr] == this.pkt.prdata)         N  '_0' not hit             Hit '_0'
+                        (this.pkt.penable == 1)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target                                       Non-masking condition(s)      
+ ---------  ---------  --------------------                             -------------------------     
+  Row   1:    ***0***  (this.mem[this.pkt.paddr] == this.pkt.prdata)_0  -                             
+  Row   2:          3  (this.mem[this.pkt.paddr] == this.pkt.prdata)_1  (this.pkt.penable == 1)       
+  Row   3:    ***0***  (this.pkt.penable == 1)_0                        (this.mem[this.pkt.paddr] == this.pkt.prdata)
+  Row   4:          3  (this.pkt.penable == 1)_1                        (this.mem[this.pkt.paddr] == this.pkt.prdata)
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      0         0         0     100.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_scoreboard.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =          0 
+Toggled Node Count   =          0 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =      100.0% (0 of 0 bins)
+
+=================================================================================
+=== File: apb_sequence.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           44        30        14      68.1
+
+================================Statement Details================================
+
+Statement Coverage for file apb_sequence.sv --
+
+    1                                                typedef enum int {WR_RD=0, WRITE_ONLY=1, READ_ONLY=2,MIXED=3} gen_mode_e;
+    2                                                 
+    3                                                class apb_sequence extends uvm_sequence;
+    4               1                    ***0***       `uvm_object_utils(apb_sequence)
+    4               2                    ***0***     
+    4               3                    ***0***     
+    4               4                    ***0***     
+    4               5                    ***0***     
+    4               6                          4     
+    4               7                    ***0***     
+    4               8                    ***0***     
+    4               9                    ***0***     
+    4              10                    ***0***     
+    5                                                
+    6                                                  function new(string name="apb_sequence");
+    7               1                          4         super.new(name);
+    8                                                  endfunction
+    9               1                          4       int repeat_count=10;
+    10              1                          4       	gen_mode_e mode=WR_RD;
+    11                                                 
+    12                                                   apb_sequence_item seqi;
+    13                                                 task body();
+    14              1                         40         repeat(repeat_count) begin
+    15                                               	    case(mode)
+    16                                               WR_RD:begin
+    17              1                         10       seqi=apb_sequence_item::type_id::create("seqi");
+    18                                                    
+    19              1                         10        wait_for_grant();
+    20                                                   if (!seqi.randomize()with {pwrite == 1'b1;})
+    21              1                    ***0***           `uvm_error("WR_RD", "Randomization failed")
+    22              1                         10          seqi.print();
+    23              1                         10       send_request(seqi);
+    24              1                         10        wait_for_item_done();
+    25                                               
+    26              1                         10        seqi=apb_sequence_item::type_id::create("seqi");
+    27                                                    
+    28              1                         10        wait_for_grant();
+    29                                                   if (!seqi.randomize()with {pwrite == 1'b0;})
+    30              1                    ***0***           `uvm_error("WR_RD", "Randomization failed")
+    31              1                         10          seqi.print();
+    32              1                         10       send_request(seqi);
+    33              1                         10        wait_for_item_done();
+    34                                                  end
+    35                                               
+    36                                                  WRITE_ONLY:begin
+    37              1                         10         seqi=apb_sequence_item::type_id::create("seqi");
+    38                                                    
+    39              1                         10        wait_for_grant();
+    40                                                   if (!seqi.randomize()with {pwrite ==1'b1;})
+    41              1                    ***0***           `uvm_error("SEQ", "Randomization failed")
+    42              1                         10          seqi.print();
+    43              1                         10       send_request(seqi);
+    44              1                         10        wait_for_item_done();
+    45                                                  end
+    46                                                  READ_ONLY:begin
+    47              1                         10         seqi=apb_sequence_item::type_id::create("seqi");
+    48                                                    
+    49              1                         10        wait_for_grant();
+    50                                                   if (!seqi.randomize() with {pwrite==1'b0;})
+    51              1                    ***0***           `uvm_error("SEQ", "Randomization failed")
+    52              1                         10          seqi.print();
+    53              1                         10       send_request(seqi);
+    54              1                         10        wait_for_item_done();
+    55                                                  end
+    56                                                  MIXED:begin
+    57              1                         10         seqi=apb_sequence_item::type_id::create("seqi");
+    58                                                    
+    59              1                         10        wait_for_grant();
+    60                                                   if (!seqi.randomize())
+    61              1                    ***0***           `uvm_error("SEQ", "Randomization failed")
+    62              1                         10          seqi.print();
+    63              1                         10       send_request(seqi);
+    64              1                         10        wait_for_item_done();
+    65                                               end
+    66                                               
+    67                                               
+    68                                               
+    69                                               
+    70                                               
+    71                                               endcase
+    72                                               
+    73                                                  end 
+    74                                                
+    75                                               
+    76                                                 endtask
+    77                                                 
+    78                                               endclass
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        35         9        26      25.7
+
+================================Branch Details================================
+
+Branch Coverage for file apb_sequence.sv --
+
+------------------------------------IF Branch------------------------------------
+    4                                    ***0***     Count coming in to IF
+    4               1                    ***0***       `uvm_object_utils(apb_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    4                                    ***0***     Count coming in to IF
+    4               2                    ***0***       `uvm_object_utils(apb_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    4                                    ***0***     Count coming in to IF
+    4               3                    ***0***       `uvm_object_utils(apb_sequence)
+    4               4                    ***0***       `uvm_object_utils(apb_sequence)
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    4                                    ***0***     Count coming in to IF
+    4               5                    ***0***       `uvm_object_utils(apb_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    4                                    ***0***     Count coming in to IF
+    4               6                    ***0***       `uvm_object_utils(apb_sequence)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------CASE Branch------------------------------------
+    15                                        40     Count coming in to CASE
+    16              1                         10     WR_RD:begin
+    36              1                         10        WRITE_ONLY:begin
+    46              1                         10        READ_ONLY:begin
+    56              1                         10        MIXED:begin
+                                         ***0***     All False Count
+Branch totals: 4 hits of 5 branches = 80.0%
+
+------------------------------------IF Branch------------------------------------
+    20                                        10     Count coming in to IF
+    20              1                    ***0***         if (!seqi.randomize()with {pwrite == 1'b1;})
+                                              10     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    21                                   ***0***     Count coming in to IF
+    21              1                    ***0***           `uvm_error("WR_RD", "Randomization failed")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    29                                        10     Count coming in to IF
+    29              1                    ***0***         if (!seqi.randomize()with {pwrite == 1'b0;})
+                                              10     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    30                                   ***0***     Count coming in to IF
+    30              1                    ***0***           `uvm_error("WR_RD", "Randomization failed")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    40                                        10     Count coming in to IF
+    40              1                    ***0***         if (!seqi.randomize()with {pwrite ==1'b1;})
+                                              10     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    41                                   ***0***     Count coming in to IF
+    41              1                    ***0***           `uvm_error("SEQ", "Randomization failed")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    50                                        10     Count coming in to IF
+    50              1                    ***0***         if (!seqi.randomize() with {pwrite==1'b0;})
+                                              10     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    51                                   ***0***     Count coming in to IF
+    51              1                    ***0***           `uvm_error("SEQ", "Randomization failed")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    60                                        10     Count coming in to IF
+    60              1                    ***0***         if (!seqi.randomize())
+                                              10     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    61                                   ***0***     Count coming in to IF
+    61              1                    ***0***           `uvm_error("SEQ", "Randomization failed")
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              0         0         0     100.0
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      0         0         0     100.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_sequence.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =          0 
+Toggled Node Count   =          0 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =      100.0% (0 of 0 bins)
+
+=================================================================================
+=== File: apb_sequence_item.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                          139        11       128       7.9
+
+================================Statement Details================================
+
+Statement Coverage for file apb_sequence_item.sv --
+
+    1                                                class apb_sequence_item extends uvm_sequence_item;
+    2                                                  rand bit [1:0] paddr;
+    3                                                  rand bit [1:0] pwdata;
+    4                                                  rand bit penable;
+    5                                                  rand bit pwrite;
+    6                                                  rand bit pselx;
+    7                                                  bit [1:0] prdata;
+    8                                                  bit pready;
+    9                                                  bit pslave_error;
+    10                                                 function new(string name="apb_sequence_item");
+    11              1                        104         super.new(name);
+    12                                                 endfunction
+    13                                                 constraint wr_rd{pwrite dist{1:=50, 0:=50};}
+    14                                               
+    15                                               
+    16              1                    ***0***       `uvm_object_utils_begin(apb_sequence_item)
+    16              2                    ***0***     
+    16              3                    ***0***     
+    16              4                    ***0***     
+    16              5                    ***0***     
+    16              6                        100     
+    16              7                    ***0***     
+    16              8                    ***0***     
+    16              9                        100     
+    16             10                    ***0***     
+    17              1                    ***0***       `uvm_field_int(paddr,UVM_ALL_ON|UVM_BIN)
+    17              2                    ***0***     
+    17              3                    ***0***     
+    17              4                    ***0***     
+    17              5                    ***0***     
+    17              6                    ***0***     
+    17              7                    ***0***     
+    17              8                    ***0***     
+    17              9                    ***0***     
+    17             10                        100     
+    17             11                    ***0***     
+    17             12                    ***0***     
+    17             13                    ***0***     
+    17             14                    ***0***     
+    17             15                    ***0***     
+    17             16                    ***0***     
+    18              1                    ***0***       `uvm_field_int(pwdata,UVM_ALL_ON|UVM_BIN|UVM_COPY)
+    18              2                    ***0***     
+    18              3                    ***0***     
+    18              4                    ***0***     
+    18              5                    ***0***     
+    18              6                    ***0***     
+    18              7                    ***0***     
+    18              8                    ***0***     
+    18              9                    ***0***     
+    18             10                        100     
+    18             11                    ***0***     
+    18             12                    ***0***     
+    18             13                    ***0***     
+    18             14                    ***0***     
+    18             15                    ***0***     
+    18             16                    ***0***     
+    19              1                    ***0***       `uvm_field_int(penable,UVM_ALL_ON)
+    19              2                    ***0***     
+    19              3                    ***0***     
+    19              4                    ***0***     
+    19              5                    ***0***     
+    19              6                    ***0***     
+    19              7                    ***0***     
+    19              8                    ***0***     
+    19              9                    ***0***     
+    19             10                        100     
+    19             11                    ***0***     
+    19             12                    ***0***     
+    19             13                    ***0***     
+    19             14                    ***0***     
+    19             15                    ***0***     
+    19             16                    ***0***     
+    20              1                    ***0***       `uvm_field_int(pwrite,UVM_ALL_ON)
+    20              2                    ***0***     
+    20              3                    ***0***     
+    20              4                    ***0***     
+    20              5                    ***0***     
+    20              6                    ***0***     
+    20              7                    ***0***     
+    20              8                    ***0***     
+    20              9                    ***0***     
+    20             10                        100     
+    20             11                    ***0***     
+    20             12                    ***0***     
+    20             13                    ***0***     
+    20             14                    ***0***     
+    20             15                    ***0***     
+    20             16                    ***0***     
+    21              1                    ***0***       `uvm_field_int(pselx,UVM_ALL_ON)
+    21              2                    ***0***     
+    21              3                    ***0***     
+    21              4                    ***0***     
+    21              5                    ***0***     
+    21              6                    ***0***     
+    21              7                    ***0***     
+    21              8                    ***0***     
+    21              9                    ***0***     
+    21             10                        100     
+    21             11                    ***0***     
+    21             12                    ***0***     
+    21             13                    ***0***     
+    21             14                    ***0***     
+    21             15                    ***0***     
+    21             16                    ***0***     
+    22              1                    ***0***       `uvm_field_int(prdata,UVM_ALL_ON)
+    22              2                    ***0***     
+    22              3                    ***0***     
+    22              4                    ***0***     
+    22              5                    ***0***     
+    22              6                    ***0***     
+    22              7                    ***0***     
+    22              8                    ***0***     
+    22              9                    ***0***     
+    22             10                        100     
+    22             11                    ***0***     
+    22             12                    ***0***     
+    22             13                    ***0***     
+    22             14                    ***0***     
+    22             15                    ***0***     
+    22             16                    ***0***     
+    23              1                    ***0***       `uvm_field_int(pslave_error,UVM_ALL_ON)
+    23              2                    ***0***     
+    23              3                    ***0***     
+    23              4                    ***0***     
+    23              5                    ***0***     
+    23              6                    ***0***     
+    23              7                    ***0***     
+    23              8                    ***0***     
+    23              9                    ***0***     
+    23             10                        100     
+    23             11                    ***0***     
+    23             12                    ***0***     
+    23             13                    ***0***     
+    23             14                    ***0***     
+    23             15                    ***0***     
+    23             16                    ***0***     
+    24              1                    ***0***       `uvm_field_int(pready,UVM_ALL_ON)
+    24              2                    ***0***     
+    24              3                    ***0***     
+    24              4                    ***0***     
+    24              5                    ***0***     
+    24              6                    ***0***     
+    24              7                    ***0***     
+    24              8                    ***0***     
+    24              9                    ***0***     
+    24             10                        100     
+    24             11                    ***0***     
+    24             12                    ***0***     
+    24             13                    ***0***     
+    24             14                    ***0***     
+    24             15                    ***0***     
+    24             16                    ***0***     
+    25                                                 `uvm_object_utils_end
+    26                                                 endclass
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                       178        10       168       5.6
+
+================================Branch Details================================
+
+Branch Coverage for file apb_sequence_item.sv --
+
+------------------------------------IF Branch------------------------------------
+    16                                   ***0***     Count coming in to IF
+    16              1                    ***0***       `uvm_object_utils_begin(apb_sequence_item)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    16                                       100     Count coming in to IF
+    16              2                    ***0***       `uvm_object_utils_begin(apb_sequence_item)
+                                             100     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    16                                   ***0***     Count coming in to IF
+    16              3                    ***0***       `uvm_object_utils_begin(apb_sequence_item)
+    16              4                    ***0***       `uvm_object_utils_begin(apb_sequence_item)
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    16                                       100     Count coming in to IF
+    16              5                    ***0***       `uvm_object_utils_begin(apb_sequence_item)
+                                             100     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    16                                   ***0***     Count coming in to IF
+    16              6                    ***0***       `uvm_object_utils_begin(apb_sequence_item)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------CASE Branch------------------------------------
+    17                                       100     Count coming in to CASE
+    17              2                    ***0***       `uvm_field_int(paddr,UVM_ALL_ON|UVM_BIN)
+    17              3                    ***0***     
+    17              5                    ***0***     
+    17              9                    ***0***     
+    17             10                    ***0***     
+    17             11                    ***0***     
+    17             12                        100     
+    17             13                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 9 branches = 11.1%
+
+------------------------------------IF Branch------------------------------------
+    17                                   ***0***     Count coming in to IF
+    17              4                    ***0***       `uvm_field_int(paddr,UVM_ALL_ON|UVM_BIN)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    17                                   ***0***     Count coming in to IF
+    17              6                    ***0***       `uvm_field_int(paddr,UVM_ALL_ON|UVM_BIN)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    17                                   ***0***     Count coming in to IF
+    17              7                    ***0***       `uvm_field_int(paddr,UVM_ALL_ON|UVM_BIN)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    17                                   ***0***     Count coming in to IF
+    17              8                    ***0***       `uvm_field_int(paddr,UVM_ALL_ON|UVM_BIN)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    17                                   ***0***     Count coming in to IF
+    17             14                    ***0***       `uvm_field_int(paddr,UVM_ALL_ON|UVM_BIN)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    17                                   ***0***     Count coming in to IF
+    17             15                    ***0***       `uvm_field_int(paddr,UVM_ALL_ON|UVM_BIN)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------CASE Branch------------------------------------
+    18                                       100     Count coming in to CASE
+    18              2                    ***0***       `uvm_field_int(pwdata,UVM_ALL_ON|UVM_BIN|UVM_COPY)
+    18              3                    ***0***     
+    18              5                    ***0***     
+    18              9                    ***0***     
+    18             10                    ***0***     
+    18             11                    ***0***     
+    18             12                        100     
+    18             13                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 9 branches = 11.1%
+
+------------------------------------IF Branch------------------------------------
+    18                                   ***0***     Count coming in to IF
+    18              4                    ***0***       `uvm_field_int(pwdata,UVM_ALL_ON|UVM_BIN|UVM_COPY)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    18                                   ***0***     Count coming in to IF
+    18              6                    ***0***       `uvm_field_int(pwdata,UVM_ALL_ON|UVM_BIN|UVM_COPY)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    18                                   ***0***     Count coming in to IF
+    18              7                    ***0***       `uvm_field_int(pwdata,UVM_ALL_ON|UVM_BIN|UVM_COPY)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    18                                   ***0***     Count coming in to IF
+    18              8                    ***0***       `uvm_field_int(pwdata,UVM_ALL_ON|UVM_BIN|UVM_COPY)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    18                                   ***0***     Count coming in to IF
+    18             14                    ***0***       `uvm_field_int(pwdata,UVM_ALL_ON|UVM_BIN|UVM_COPY)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    18                                   ***0***     Count coming in to IF
+    18             15                    ***0***       `uvm_field_int(pwdata,UVM_ALL_ON|UVM_BIN|UVM_COPY)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------CASE Branch------------------------------------
+    19                                       100     Count coming in to CASE
+    19              2                    ***0***       `uvm_field_int(penable,UVM_ALL_ON)
+    19              3                    ***0***     
+    19              5                    ***0***     
+    19              9                    ***0***     
+    19             10                    ***0***     
+    19             11                    ***0***     
+    19             12                        100     
+    19             13                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 9 branches = 11.1%
+
+------------------------------------IF Branch------------------------------------
+    19                                   ***0***     Count coming in to IF
+    19              4                    ***0***       `uvm_field_int(penable,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    19                                   ***0***     Count coming in to IF
+    19              6                    ***0***       `uvm_field_int(penable,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    19                                   ***0***     Count coming in to IF
+    19              7                    ***0***       `uvm_field_int(penable,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    19                                   ***0***     Count coming in to IF
+    19              8                    ***0***       `uvm_field_int(penable,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    19                                   ***0***     Count coming in to IF
+    19             14                    ***0***       `uvm_field_int(penable,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    19                                   ***0***     Count coming in to IF
+    19             15                    ***0***       `uvm_field_int(penable,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------CASE Branch------------------------------------
+    20                                       100     Count coming in to CASE
+    20              2                    ***0***       `uvm_field_int(pwrite,UVM_ALL_ON)
+    20              3                    ***0***     
+    20              5                    ***0***     
+    20              9                    ***0***     
+    20             10                    ***0***     
+    20             11                    ***0***     
+    20             12                        100     
+    20             13                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 9 branches = 11.1%
+
+------------------------------------IF Branch------------------------------------
+    20                                   ***0***     Count coming in to IF
+    20              4                    ***0***       `uvm_field_int(pwrite,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    20                                   ***0***     Count coming in to IF
+    20              6                    ***0***       `uvm_field_int(pwrite,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    20                                   ***0***     Count coming in to IF
+    20              7                    ***0***       `uvm_field_int(pwrite,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    20                                   ***0***     Count coming in to IF
+    20              8                    ***0***       `uvm_field_int(pwrite,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    20                                   ***0***     Count coming in to IF
+    20             14                    ***0***       `uvm_field_int(pwrite,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    20                                   ***0***     Count coming in to IF
+    20             15                    ***0***       `uvm_field_int(pwrite,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------CASE Branch------------------------------------
+    21                                       100     Count coming in to CASE
+    21              2                    ***0***       `uvm_field_int(pselx,UVM_ALL_ON)
+    21              3                    ***0***     
+    21              5                    ***0***     
+    21              9                    ***0***     
+    21             10                    ***0***     
+    21             11                    ***0***     
+    21             12                        100     
+    21             13                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 9 branches = 11.1%
+
+------------------------------------IF Branch------------------------------------
+    21                                   ***0***     Count coming in to IF
+    21              4                    ***0***       `uvm_field_int(pselx,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    21                                   ***0***     Count coming in to IF
+    21              6                    ***0***       `uvm_field_int(pselx,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    21                                   ***0***     Count coming in to IF
+    21              7                    ***0***       `uvm_field_int(pselx,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    21                                   ***0***     Count coming in to IF
+    21              8                    ***0***       `uvm_field_int(pselx,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    21                                   ***0***     Count coming in to IF
+    21             14                    ***0***       `uvm_field_int(pselx,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    21                                   ***0***     Count coming in to IF
+    21             15                    ***0***       `uvm_field_int(pselx,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------CASE Branch------------------------------------
+    22                                       100     Count coming in to CASE
+    22              2                    ***0***       `uvm_field_int(prdata,UVM_ALL_ON)
+    22              3                    ***0***     
+    22              5                    ***0***     
+    22              9                    ***0***     
+    22             10                    ***0***     
+    22             11                    ***0***     
+    22             12                        100     
+    22             13                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 9 branches = 11.1%
+
+------------------------------------IF Branch------------------------------------
+    22                                   ***0***     Count coming in to IF
+    22              4                    ***0***       `uvm_field_int(prdata,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    22                                   ***0***     Count coming in to IF
+    22              6                    ***0***       `uvm_field_int(prdata,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    22                                   ***0***     Count coming in to IF
+    22              7                    ***0***       `uvm_field_int(prdata,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    22                                   ***0***     Count coming in to IF
+    22              8                    ***0***       `uvm_field_int(prdata,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    22                                   ***0***     Count coming in to IF
+    22             14                    ***0***       `uvm_field_int(prdata,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    22                                   ***0***     Count coming in to IF
+    22             15                    ***0***       `uvm_field_int(prdata,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------CASE Branch------------------------------------
+    23                                       100     Count coming in to CASE
+    23              2                    ***0***       `uvm_field_int(pslave_error,UVM_ALL_ON)
+    23              3                    ***0***     
+    23              5                    ***0***     
+    23              9                    ***0***     
+    23             10                    ***0***     
+    23             11                    ***0***     
+    23             12                        100     
+    23             13                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 9 branches = 11.1%
+
+------------------------------------IF Branch------------------------------------
+    23                                   ***0***     Count coming in to IF
+    23              4                    ***0***       `uvm_field_int(pslave_error,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    23                                   ***0***     Count coming in to IF
+    23              6                    ***0***       `uvm_field_int(pslave_error,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    23                                   ***0***     Count coming in to IF
+    23              7                    ***0***       `uvm_field_int(pslave_error,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    23                                   ***0***     Count coming in to IF
+    23              8                    ***0***       `uvm_field_int(pslave_error,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    23                                   ***0***     Count coming in to IF
+    23             14                    ***0***       `uvm_field_int(pslave_error,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    23                                   ***0***     Count coming in to IF
+    23             15                    ***0***       `uvm_field_int(pslave_error,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------CASE Branch------------------------------------
+    24                                       100     Count coming in to CASE
+    24              2                    ***0***       `uvm_field_int(pready,UVM_ALL_ON)
+    24              3                    ***0***     
+    24              5                    ***0***     
+    24              9                    ***0***     
+    24             10                    ***0***     
+    24             11                    ***0***     
+    24             12                        100     
+    24             13                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 9 branches = 11.1%
+
+------------------------------------IF Branch------------------------------------
+    24                                   ***0***     Count coming in to IF
+    24              4                    ***0***       `uvm_field_int(pready,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    24                                   ***0***     Count coming in to IF
+    24              6                    ***0***       `uvm_field_int(pready,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    24                                   ***0***     Count coming in to IF
+    24              7                    ***0***       `uvm_field_int(pready,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    24                                   ***0***     Count coming in to IF
+    24              8                    ***0***       `uvm_field_int(pready,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    24                                   ***0***     Count coming in to IF
+    24             14                    ***0***       `uvm_field_int(pready,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+------------------------------------IF Branch------------------------------------
+    24                                   ***0***     Count coming in to IF
+    24             15                    ***0***       `uvm_field_int(pready,UVM_ALL_ON)
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.0%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              0         0         0     100.0
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      0         0         0     100.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_sequence_item.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =          0 
+Toggled Node Count   =          0 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =      100.0% (0 of 0 bins)
+
+=================================================================================
+=== File: apb_sequencer.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                            4         2         2      50.0
+
+================================Statement Details================================
+
+Statement Coverage for file apb_sequencer.sv --
+
+    1                                                class apb_sequencer extends uvm_sequencer#(apb_sequence_item);
+    2               1                    ***0***       `uvm_component_utils(apb_sequencer)
+    2               2                    ***0***     
+    2               3                          4     
+    3                                                  function new(string name="apb_sequencer",uvm_component parent=null);
+    4               1                          4         super.new(name,parent);
+    5                                                  endfunction
+    6                                                endclass
+    7                                                
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         0         0         0     100.0
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              0         0         0     100.0
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      0         0         0     100.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_sequencer.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =          0 
+Toggled Node Count   =          0 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =      100.0% (0 of 0 bins)
+
+=================================================================================
+=== File: apb_tb_top.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           10        10         0     100.0
+
+================================Statement Details================================
+
+Statement Coverage for file apb_tb_top.sv --
+
+    1                                                `include "apb_top.sv"
+    2                                                module apb_test_tb;
+    3                                                  bit pclk;
+    4                                                  bit presetn;
+    5               1                        424       always #5 pclk=~pclk;
+    5               2                        420     
+    6                                                  initial begin
+    7               1                          4         presetn=0;
+    8               1                          4         #10 presetn=1;
+    8               2                          4     
+    9                                                  end
+    10                                                
+    11                                                 apb_slave apb_dut(
+    12                                                   .pclk(vif.pclk),
+    13                                                   .presetn(vif.presetn),
+    14                                                   .paddr(vif.paddr),
+    15                                                   .pwdata(vif.pwdata),
+    16                                                   .penable(vif.penable),
+    17                                                   .pwrite(vif.pwrite),
+    18                                                   .pselx(vif.pselx),
+    19                                                   .prdata(vif.prdata),
+    20                                                   .pready(vif.pready),
+    21                                                 .pslave_error(vif.pslave_error));
+    22                                                
+    23                                                 apb_interface vif(pclk,presetn);
+    24                                                  initial begin
+    25              1                          4     	    uvm_config_db#(virtual apb_interface)::set(null, "*", "vif", vif);
+    26                                               	    
+    27                                               
+    28                                               	    if($test$plusargs("WRITE_ONLY")) begin
+    29              1                          1     		  run_test("apb_write_only_test");
+    30                                               	  end
+    31                                               	  else if($test$plusargs("READ_ONLY")) begin
+    32              1                          1     		  run_test("apb_read_only_test");
+    33                                               	  end
+    34                                               	  else if($test$plusargs("MIXED")) begin
+    35              1                          1     		  run_test("apb_mixed_test");
+    36                                               	  end
+    37                                               	  else begin
+    38              1                          1     		 run_test("apb_write_read_test");
+    39                                               	  end
+    40                                               
+    41                                               	   
+    42                                                     end
+    43                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         4         4         0     100.0
+
+================================Branch Details================================
+
+Branch Coverage for file apb_tb_top.sv --
+
+------------------------------------IF Branch------------------------------------
+    28                                         4     Count coming in to IF
+    28              1                          1     	    if($test$plusargs("WRITE_ONLY")) begin
+    31              1                          1     	  else if($test$plusargs("READ_ONLY")) begin
+    34              1                          1     	  else if($test$plusargs("MIXED")) begin
+    37              1                          1     	  else begin
+Branch totals: 4 hits of 4 branches = 100.0%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              0         0         0     100.0
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      4         3         1      75.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_tb_top.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+          4                                presetn           0           3       50.00 
+
+Total Node Count     =          2 
+Toggled Node Count   =          1 
+Untoggled Node Count =          1 
+
+Toggle Coverage      =       75.0% (3 of 4 bins)
+
+=================================================================================
+=== File: apb_test.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           56        45        11      80.3
+
+================================Statement Details================================
+
+Statement Coverage for file apb_test.sv --
+
+    1                                                class apb_base_test extends uvm_test;
+    2               1                    ***0***       `uvm_component_utils(apb_base_test)
+    2               2                    ***0***     
+    2               3                    ***0***     
+    3                                                  apb_env env;
+    4                                                
+    5                                                  function new(string name, uvm_component parent);
+    6               1                          4         super.new(name, parent);
+    7                                                  endfunction
+    8                                                
+    9                                                  function void build_phase(uvm_phase phase);
+    10              1                          4         super.build_phase(phase);
+    11              1                          4         env = apb_env::type_id::create("env", this);
+    12                                                 endfunction
+    13                                               
+    14                                                 function void end_of_elaboration_phase(uvm_phase phase);
+    15              1                          4         super.end_of_elaboration_phase(phase);
+    16              1                          4         uvm_top.print_topology();
+    17                                                 endfunction
+    18                                               endclass
+    19                                               
+    20                                               
+    21                                               class apb_write_read_test extends apb_base_test;
+    22              1                    ***0***       `uvm_component_utils(apb_write_read_test)
+    22              2                    ***0***     
+    22              3                          2     
+    23                                                 apb_sequence seq_wr_rd;
+    24                                               
+    25                                                 function new(string name, uvm_component parent);
+    26              1                          1         super.new(name, parent);
+    27                                                 endfunction
+    28                                               
+    29                                                 function void build_phase(uvm_phase phase);
+    30              1                          1         super.build_phase(phase);
+    31              1                          1         seq_wr_rd = apb_sequence::type_id::create("seq_wr_rd");
+    32              1                          1         seq_wr_rd.mode = WR_RD;
+    33              1                          1         `uvm_info("TEST", $sformatf("Mode selected: %s", seq_wr_rd.mode.name()), UVM_LOW)
+    34                                                 endfunction
+    35                                               
+    36                                                 task run_phase(uvm_phase phase);
+    37              1                          1         phase.raise_objection(this);
+    38              1                          1         seq_wr_rd.start(env.agy.seqr);
+    39              1                          1         #20;
+    40              1                          1         phase.drop_objection(this);
+    41                                                 endtask
+    42                                               endclass
+    43                                               
+    44                                               
+    45                                               class apb_write_only_test extends apb_base_test;
+    46              1                    ***0***       `uvm_component_utils(apb_write_only_test)
+    46              2                    ***0***     
+    46              3                          2     
+    47                                                 apb_sequence seq_wr_only;
+    48                                               
+    49                                                 function new(string name, uvm_component parent);
+    50              1                          1         super.new(name, parent);
+    51                                                 endfunction
+    52                                               
+    53                                                 function void build_phase(uvm_phase phase);
+    54              1                          1         super.build_phase(phase);
+    55              1                          1         seq_wr_only = apb_sequence::type_id::create("seq_wr_only");
+    56              1                          1         seq_wr_only.mode = WRITE_ONLY;
+    57              1                          1         `uvm_info("TEST", $sformatf("Mode selected: %s", seq_wr_only.mode.name()), UVM_LOW)
+    58                                                 endfunction
+    59                                               
+    60                                                 task run_phase(uvm_phase phase);
+    61              1                          1         phase.raise_objection(this);
+    62              1                          1         seq_wr_only.start(env.agy.seqr);
+    63              1                          1         #20;
+    64              1                          1         phase.drop_objection(this);
+    65                                                 endtask
+    66                                               endclass
+    67                                               
+    68                                               
+    69                                               class apb_mixed_test extends apb_base_test;
+    70              1                    ***0***       `uvm_component_utils(apb_mixed_test)
+    70              2                    ***0***     
+    70              3                          2     
+    71                                                 apb_sequence seq_mixed;
+    72                                               
+    73                                                 function new(string name, uvm_component parent);
+    74              1                          1         super.new(name, parent);
+    75                                                 endfunction
+    76                                               
+    77                                                 function void build_phase(uvm_phase phase);
+    78              1                          1         super.build_phase(phase);
+    79              1                          1         seq_mixed = apb_sequence::type_id::create("seq_mixed");
+    80              1                          1         seq_mixed.mode = MIXED;
+    81              1                          1         `uvm_info("TEST", $sformatf("Mode selected: %s", seq_mixed.mode.name()), UVM_LOW)
+    82                                                 endfunction
+    83                                               
+    84                                                 task run_phase(uvm_phase phase);
+    85              1                          1         phase.raise_objection(this);
+    86              1                          1         seq_mixed.start(env.agy.seqr);
+    87              1                          1         #20;
+    88              1                          1         phase.drop_objection(this);
+    89                                                 endtask
+    90                                               endclass
+    91                                               
+    92                                               
+    93                                               class apb_read_only_test extends apb_base_test;
+    94              1                    ***0***       `uvm_component_utils(apb_read_only_test)
+    94              2                    ***0***     
+    94              3                          2     
+    95                                                 apb_sequence seq_rd_only;
+    96                                               
+    97                                                 function new(string name, uvm_component parent);
+    98              1                          1         super.new(name, parent);
+    99                                                 endfunction
+    100                                              
+    101                                                function void build_phase(uvm_phase phase);
+    102             1                          1         super.build_phase(phase);
+    103             1                          1         seq_rd_only = apb_sequence::type_id::create("seq_rd_only");
+    104             1                          1         seq_rd_only.mode = READ_ONLY;
+    105             1                          1         `uvm_info("TEST", $sformatf("Mode selected: %s", seq_rd_only.mode.name()), UVM_LOW)
+    106                                                endfunction
+    107                                              
+    108                                                task run_phase(uvm_phase phase);
+    109             1                          1         phase.raise_objection(this);
+    110             1                          1         seq_rd_only.start(env.agy.seqr);
+    111             1                          1         #20;
+    112             1                          1         phase.drop_objection(this);
+    113                                                endtask
+    114                                              endclass
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         8         4         4      50.0
+
+================================Branch Details================================
+
+Branch Coverage for file apb_test.sv --
+
+------------------------------------IF Branch------------------------------------
+    33                                         1     Count coming in to IF
+    33              1                          1         `uvm_info("TEST", $sformatf("Mode selected: %s", seq_wr_rd.mode.name()), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    57                                         1     Count coming in to IF
+    57              1                          1         `uvm_info("TEST", $sformatf("Mode selected: %s", seq_wr_only.mode.name()), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    81                                         1     Count coming in to IF
+    81              1                          1         `uvm_info("TEST", $sformatf("Mode selected: %s", seq_mixed.mode.name()), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+------------------------------------IF Branch------------------------------------
+    105                                        1     Count coming in to IF
+    105             1                          1         `uvm_info("TEST", $sformatf("Mode selected: %s", seq_rd_only.mode.name()), UVM_LOW)
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.0%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              0         0         0     100.0
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             0         0         0     100.0
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       100.0
+        States                       0         0         0     100.0
+        Transitions                  0         0         0     100.0
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                      0         0         0     100.0
+
+================================Toggle Details================================
+
+Toggle Coverage for File apb_test.sv --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =          0 
+Toggled Node Count   =          0 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =      100.0% (0 of 0 bins)
+
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /apb_tb_top_sv_unit/apb_monitor/apb_cg           100.0%        100    Covered              
+    covered/total bins:                                    26         26                      
+    missing/total bins:                                     0         26                      
+    % Hit:                                             100.0%        100                      
+    Coverpoint apb_cg::cp_addr                         100.0%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                         100.0%        100                      
+    Coverpoint apb_cg::cp_write                        100.0%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                         100.0%        100                      
+    Coverpoint apb_cg::cp_wdata                        100.0%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                         100.0%        100                      
+    Coverpoint apb_cg::cp_rdata                        100.0%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                         100.0%        100                      
+    Coverpoint apb_cg::cp_rw_trans                     100.0%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                         100.0%        100                      
+    Cross apb_cg::cx_addr_rw                           100.0%        100    Covered              
+        covered/total bins:                                 8          8                      
+        missing/total bins:                                 0          8                      
+        % Hit:                                         100.0%        100                      
+ CLASS apb_monitor
+ Covergroup instance \/apb_tb_top_sv_unit::apb_monitor::apb_cg  
+                                                       100.0%        100    Covered              
+    covered/total bins:                                    26         26                      
+    missing/total bins:                                     0         26                      
+    % Hit:                                             100.0%        100                      
+    Coverpoint cp_addr                                 100.0%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                         100.0%        100                      
+        bin a[0]                                           15          1    Covered              
+        bin a[1]                                           14          1    Covered              
+        bin a[2]                                            6          1    Covered              
+        bin a[3]                                           15          1    Covered              
+    Coverpoint cp_write                                100.0%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                         100.0%        100                      
+        bin WR                                             27          1    Covered              
+        bin RD                                             23          1    Covered              
+    Coverpoint cp_wdata                                100.0%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                         100.0%        100                      
+        bin d[0]                                            6          1    Covered              
+        bin d[1]                                            7          1    Covered              
+        bin d[2]                                            4          1    Covered              
+        bin d[3]                                           10          1    Covered              
+    Coverpoint cp_rdata                                100.0%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                         100.0%        100                      
+        bin d[0]                                           18          1    Covered              
+        bin d[1]                                            2          1    Covered              
+        bin d[2]                                            1          1    Covered              
+        bin d[3]                                            2          1    Covered              
+    Coverpoint cp_rw_trans                             100.0%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                         100.0%        100                      
+        bin wr_to_wr                                       14          1    Covered              
+        bin wr_to_rd                                       12          1    Covered              
+        bin rd_to_wr                                       10          1    Covered              
+        bin rd_to_rd                                       10          1    Covered              
+    Cross cx_addr_rw                                   100.0%        100    Covered              
+        covered/total bins:                                 8          8                      
+        missing/total bins:                                 0          8                      
+        % Hit:                                         100.0%        100                      
+        bin <a[0],WR>                                       6          1    Covered              
+        bin <a[1],WR>                                       7          1    Covered              
+        bin <a[2],WR>                                       3          1    Covered              
+        bin <a[3],WR>                                      11          1    Covered              
+        bin <a[0],RD>                                       9          1    Covered              
+        bin <a[1],RD>                                       7          1    Covered              
+        bin <a[3],RD>                                       4          1    Covered              
+        bin <a[2],RD>                                       3          1    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.0%  COVERGROUP TYPES: 1
+
+DIRECTIVE COVERAGE:
+---------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Count Status    
+                                         Unit   UnitType                                      
+---------------------------------------------------------------------------------------------
+/apb_test_tb/vif/cov_setup_access        apb_interface Verilog  SVA  apb_intf.sv(138)   50 Covered   
+/apb_test_tb/vif/cov_pwrite              apb_interface Verilog  SVA  apb_intf.sv(146)   27 Covered   
+/apb_test_tb/vif/cov_rd                  apb_interface Verilog  SVA  apb_intf.sv(154)   23 Covered   
+/apb_test_tb/vif/cov_wait                apb_interface Verilog  SVA  apb_intf.sv(161)   50 Covered   
+/apb_test_tb/vif/cov_setup               apb_interface Verilog  SVA  apb_intf.sv(168)    0 ZERO      
+/apb_test_tb/vif/cov_idle                apb_interface Verilog  SVA  apb_intf.sv(175)   50 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 83.3%  COVERS: 6
+
+ASSERTION RESULTS:
+-------------------------------------------------------
+Name                 File(Line)           Failure Pass 
+                                          Count   Count 
+-------------------------------------------------------
+/apb_test_tb/vif/assert__prdata_no_x
+                     apb_intf.sv(124)           0    23
+/apb_test_tb/vif/assert__pready_no_x
+                     apb_intf.sv(116)           0   100
+/apb_test_tb/vif/assert__for_write_no_x
+                     apb_intf.sv(108)           0   150
+/apb_test_tb/vif/assert__p_cntrl_no_x
+                     apb_intf.sv(100)           0   204
+/apb_test_tb/vif/assert__stable_access
+                     apb_intf.sv(92)            0   100
+/apb_test_tb/vif/assert__access_done
+                     apb_intf.sv(84)            0    50
+/apb_test_tb/vif/assert__hold_state
+                     apb_intf.sv(76)            0    50
+/apb_test_tb/vif/assert__setup_to_access
+                     apb_intf.sv(68)            0    50
+/apb_test_tb/vif/assert__setup_state
+                     apb_intf.sv(60)            0    50
+/apb_test_tb/vif/assert__penable_wo_pselx
+                     apb_intf.sv(52)            0   100
+/apb_test_tb/vif/assert__p_reset_idle
+                     apb_intf.sv(44)            0     4
+
+Total Coverage By File (code coverage only, filtered view): 56.6%
+
