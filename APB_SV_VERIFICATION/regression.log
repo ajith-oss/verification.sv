@@ -1,0 +1,1662 @@
+# End time: 15:47:08 on Dec 09,2026, Elapsed time: 0:05:09
+# Errors: 0, Warnings: 47
+# QuestaSim-64 vlog 10.4e Compiler 2016.04 Apr  9 2016
+# Start time: 15:47:08 on Dec 09,2026
+# vlog -reportprogress 300 -sv "+acc" "+cover=bcefst" apb_top.sv 
+# -- Compiling module apb_slave
+# -- Compiling interface apb_interface
+# -- Compiling package apb_top_sv_unit
+# -- Compiling module apb_tb_top
+# 
+# Top level modules:
+# 	apb_tb_top
+# End time: 15:47:08 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# ========================================
+#  Running Test: WRITE_ONLY
+# ========================================
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_tb_top "+WRITE_ONLY" 
+# Start time: 15:47:08 on Dec 09,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# 
+# Loading sv_std.std
+# Loading work.apb_top_sv_unit(fast)
+# Loading work.apb_tb_top(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# Sv_Seed = 604308393
+# [scb] [time=45] [WRITE]  addr=3 pwdata=1
+# [scb] [time=55] [WRITE]  addr=3 pwdata=1
+# [scb] [time=95] [WRITE]  addr=3 pwdata=2
+# [scb] [time=105] [WRITE]  addr=3 pwdata=2
+# [scb] [time=145] [WRITE]  addr=3 pwdata=0
+# [scb] [time=155] [WRITE]  addr=3 pwdata=0
+# [scb] [time=195] [WRITE]  addr=3 pwdata=2
+# [scb] [time=205] [WRITE]  addr=3 pwdata=2
+# [scb] [time=245] [WRITE]  addr=3 pwdata=0
+# [scb] [time=255] [WRITE]  addr=3 pwdata=0
+# [scb] [time=295] [WRITE]  addr=0 pwdata=3
+# [scb] [time=305] [WRITE]  addr=0 pwdata=3
+# [scb] [time=345] [WRITE]  addr=2 pwdata=2
+# [scb] [time=355] [WRITE]  addr=2 pwdata=2
+# [scb] [time=395] [WRITE]  addr=0 pwdata=1
+# [scb] [time=405] [WRITE]  addr=0 pwdata=1
+# [scb] [time=445] [WRITE]  addr=0 pwdata=2
+# [scb] [time=455] [WRITE]  addr=0 pwdata=2
+# [scb] [time=495] [WRITE]  addr=0 pwdata=3
+# [scb] [time=505] [WRITE]  addr=0 pwdata=3
+# ** Note: $finish    : apb_tb_top.sv(51)
+#    Time: 5 us  Iteration: 0  Instance: /apb_tb_top
+# Break in Module apb_tb_top at apb_tb_top.sv line 51
+# End time: 15:47:16 on Dec 09,2026, Elapsed time: 0:00:08
+# Errors: 0, Warnings: 47
+# ========================================
+#  Running Test: READ_ONLY
+# ========================================
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_tb_top "+READ_ONLY" 
+# Start time: 15:47:16 on Dec 09,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# 
+# Loading sv_std.std
+# Loading work.apb_top_sv_unit(fast)
+# Loading work.apb_tb_top(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# Sv_Seed = 929369425
+# [scb] [time=45] [READ PASS] addr=0 expected=0 actual=0  pass_count=1 fail_count=0
+# [scb] [time=55] [READ PASS] addr=0 expected=0 actual=0  pass_count=2 fail_count=0
+# [scb] [time=95] [READ PASS] addr=0 expected=0 actual=0  pass_count=3 fail_count=0
+# [scb] [time=105] [READ PASS] addr=0 expected=0 actual=0  pass_count=4 fail_count=0
+# [scb] [time=145] [READ PASS] addr=1 expected=0 actual=0  pass_count=5 fail_count=0
+# [scb] [time=155] [READ PASS] addr=1 expected=0 actual=0  pass_count=6 fail_count=0
+# [scb] [time=195] [READ PASS] addr=2 expected=0 actual=0  pass_count=7 fail_count=0
+# [scb] [time=205] [READ PASS] addr=2 expected=0 actual=0  pass_count=8 fail_count=0
+# [scb] [time=245] [READ PASS] addr=0 expected=0 actual=0  pass_count=9 fail_count=0
+# [scb] [time=255] [READ PASS] addr=0 expected=0 actual=0  pass_count=10 fail_count=0
+# [scb] [time=295] [READ PASS] addr=1 expected=0 actual=0  pass_count=11 fail_count=0
+# [scb] [time=305] [READ PASS] addr=1 expected=0 actual=0  pass_count=12 fail_count=0
+# [scb] [time=345] [READ PASS] addr=2 expected=0 actual=0  pass_count=13 fail_count=0
+# [scb] [time=355] [READ PASS] addr=2 expected=0 actual=0  pass_count=14 fail_count=0
+# [scb] [time=395] [READ PASS] addr=0 expected=0 actual=0  pass_count=15 fail_count=0
+# [scb] [time=405] [READ PASS] addr=0 expected=0 actual=0  pass_count=16 fail_count=0
+# [scb] [time=445] [READ PASS] addr=1 expected=0 actual=0  pass_count=17 fail_count=0
+# [scb] [time=455] [READ PASS] addr=1 expected=0 actual=0  pass_count=18 fail_count=0
+# [scb] [time=495] [READ PASS] addr=0 expected=0 actual=0  pass_count=19 fail_count=0
+# [scb] [time=505] [READ PASS] addr=0 expected=0 actual=0  pass_count=20 fail_count=0
+# ** Note: $finish    : apb_tb_top.sv(51)
+#    Time: 5 us  Iteration: 0  Instance: /apb_tb_top
+# Break in Module apb_tb_top at apb_tb_top.sv line 51
+# End time: 15:47:24 on Dec 09,2026, Elapsed time: 0:00:08
+# Errors: 0, Warnings: 47
+# ========================================
+#  Running Test: WR_RD
+# ========================================
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_tb_top "+WR_RD" 
+# Start time: 15:47:24 on Dec 09,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# 
+# Loading sv_std.std
+# Loading work.apb_top_sv_unit(fast)
+# Loading work.apb_tb_top(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# Sv_Seed = 897932549
+# [scb] [time=45] [WRITE]  addr=3 pwdata=3
+# [scb] [time=55] [WRITE]  addr=3 pwdata=3
+# [scb] [time=95] [READ PASS] addr=1 expected=0 actual=0  pass_count=1 fail_count=0
+# [scb] [time=105] [READ PASS] addr=1 expected=0 actual=0  pass_count=2 fail_count=0
+# [scb] [time=145] [WRITE]  addr=2 pwdata=0
+# [scb] [time=155] [WRITE]  addr=2 pwdata=0
+# [scb] [time=195] [READ PASS] addr=2 expected=0 actual=0  pass_count=3 fail_count=0
+# [scb] [time=205] [READ PASS] addr=2 expected=0 actual=0  pass_count=4 fail_count=0
+# [scb] [time=245] [WRITE]  addr=3 pwdata=0
+# [scb] [time=255] [WRITE]  addr=3 pwdata=0
+# [scb] [time=295] [READ PASS] addr=2 expected=0 actual=0  pass_count=5 fail_count=0
+# [scb] [time=305] [READ PASS] addr=2 expected=0 actual=0  pass_count=6 fail_count=0
+# [scb] [time=345] [WRITE]  addr=2 pwdata=1
+# [scb] [time=355] [WRITE]  addr=2 pwdata=1
+# [scb] [time=395] [READ PASS] addr=0 expected=0 actual=0  pass_count=7 fail_count=0
+# [scb] [time=405] [READ PASS] addr=0 expected=0 actual=0  pass_count=8 fail_count=0
+# [scb] [time=445] [WRITE]  addr=2 pwdata=2
+# [scb] [time=455] [WRITE]  addr=2 pwdata=2
+# [scb] [time=495] [READ PASS] addr=1 expected=0 actual=0  pass_count=9 fail_count=0
+# [scb] [time=505] [READ PASS] addr=1 expected=0 actual=0  pass_count=10 fail_count=0
+# ** Note: $finish    : apb_tb_top.sv(51)
+#    Time: 5 us  Iteration: 0  Instance: /apb_tb_top
+# Break in Module apb_tb_top at apb_tb_top.sv line 51
+# End time: 15:47:32 on Dec 09,2026, Elapsed time: 0:00:08
+# Errors: 0, Warnings: 47
+# QuestaSim-64 vcover 10.4e Coverage Utility 2016.04 Apr  9 2016
+# Start time: 15:47:32 on Dec 09,2026
+# vcover merge merged_regression.ucdb WRITE_ONLY.ucdb READ_ONLY.ucdb WR_RD.ucdb 
+# Merging file WRITE_ONLY.ucdb
+# Merging file READ_ONLY.ucdb
+# Merging file WR_RD.ucdb
+# Writing merged result to merged_regression.ucdb
+# 
+# End time: 15:47:32 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Start time: 15:47:32 on Dec 09,2026
+# QuestaSim-64 vcover 10.4e Coverage Utility 2016.04 Apr  9 2016
+# vcover report -details -cvg -assert -codeAll -file regression_coverage_report.txt merged_regression.ucdb 
+# End time: 15:47:32 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# +--------------------------------------------------------------------------------------------------------------+
+# |                                   UNIFIED VERIFICATION COVERAGE SUMMARY                                      |
+# +--------------------------------------------------------------------------------------------------------------+
+# | 1. CODE COVERAGE (by file)                                                                                   |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | File               | Statement     | Branch        | Condition     | Expression    | FSM      | Toggle           |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | apb_bfm.sv         | 100.0% (26/26) | 100.0% (4/4)  | -             | -             | -        | -                |
+# | apb_config_db.sv   | 100.0% (2/2)  | -             | -             | -             | -        | -                |
+# | apb_dut.sv         | 100.0% (11/11) | 100.0% (5/5)  | 100.0% (2/2)  | -             | -        | 73.0% (19/26)    |
+# | apb_env.sv         | 100.0% (8/8)  | -             | -             | -             | -        | -                |
+# | apb_genrator.sv    | 61.9% (13/21) | 46.6% (7/15)  | -             | -             | -        | -                |
+# | apb_interface.sv   | 100.0% (23/23) | -             | -             | -             | -        | 73.0% (19/26)    |
+# | apb_monitor.sv     | 100.0% (16/16) | 100.0% (2/2)  | 100.0% (3/3)  | -             | -        | -                |
+# | apb_scoreboard.sv  | 83.3% (10/12) | 66.6% (2/3)   | -             | -             | -        | -                |
+# | apb_tb_top.sv      | 88.8% (16/18) | 75.0% (3/4)   | -             | -             | -        | 75.0% (3/4)      |
+# | apb_test.sv        | 73.6% (14/19) | -             | -             | -             | -        | -                |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | TOTAL (All Files)  | 89.1% (139/156) | 69.7% (23/33) | 100.0% (5/5)  | -             | -        | 73.2% (41/56)    |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | 2. FUNCTIONAL COVERAGE (Covergroups)                                                                         |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | Covergroup / Coverpoint / Cross                   | Type       | Bins Hit  | % Covered    | Status           |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | /apb_top_sv_unit/apb_monitor/apb_cg               | Covergroup | 18/24     | 75.0%        | Uncovered        |
+# | apb_cg::cp_addr                                   | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cp_write                                  | Coverpoint | 2/2       | 100.0%       | Covered          |
+# | apb_cg::cp_wdata                                  | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cp_rdata                                  | Coverpoint | 1/4       | 25.0%        | Uncovered        |
+# | apb_cg::cp_err                                    | Coverpoint | 1/2       | 50.0%        | Uncovered        |
+# | apb_cg::cx_addr_rw                                | Cross      | 6/8       | 75.0%        | Uncovered        |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | 3. ASSERTION COVERAGE (SVA)                                                                                  |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | Assertion Name                            | Location                | Pass       | Fail       | Status       |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | assert__prdata_no_x                       | apb_interface.sv(124)   | 30         | 0          | PASS         |
+# | assert__pready_no_x                       | apb_interface.sv(116)   | 90         | 0          | PASS         |
+# | assert__for_write_no_x                    | apb_interface.sv(108)   | 120        | 0          | PASS         |
+# | assert__p_cntrl_no_x                      | apb_interface.sv(100)   | 1497       | 0          | PASS         |
+# | assert__stable_access                     | apb_interface.sv(92)    | 60         | 0          | PASS         |
+# | assert__access_done                       | apb_interface.sv(84)    | 60         | 0          | PASS         |
+# | assert__hold_state                        | apb_interface.sv(76)    | 30         | 0          | PASS         |
+# | assert__setup_to_access                   | apb_interface.sv(68)    | 30         | 0          | PASS         |
+# | assert__setup_state                       | apb_interface.sv(60)    | 30         | 0          | PASS         |
+# | assert__penable_wo_pselx                  | apb_interface.sv(52)    | 90         | 0          | PASS         |
+# | assert__p_reset_idle                      | apb_interface.sv(44)    | 3          | 0          | PASS         |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | 4. OVERALL SUMMARY                                                                                           |
+# +--------------------------------------------------------------------------------------------------------------+
+# | DUT (apb_dut.sv) Code    : Stmt=100.0% (11/11) | Branch=100.0% (5/5) | Cond=100.0% (2/2) | Toggle=73.0% (19/26) |
+# | Total Code Coverage      : 83.0% (All Files)                                                                 |
+# | Total Functional Coverage: 75.0% (Covergroup types: 1)                                                       |
+# | Total SVA Assertions     : 11 total, 0 failed                                                                |
+# | Detailed Report File     : regression_coverage_report.txt                                                    |
+# +--------------------------------------------------------------------------------------------------------------+
+# 
+# .main_pane.transcript.interior.cs.body.t
+do run.do
+# QuestaSim-64 vlog 10.4e Compiler 2016.04 Apr  9 2016
+# Start time: 17:44:48 on Dec 09,2026
+# vlog -reportprogress 300 -sv "+acc" "+cover=bcefst" apb_top.sv 
+# -- Compiling module apb_slave
+# -- Compiling interface apb_interface
+# -- Compiling package apb_top_sv_unit
+# -- Compiling module apb_tb_top
+# 
+# Top level modules:
+# 	apb_tb_top
+# End time: 17:44:49 on Dec 09,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_tb_top 
+# Start time: 17:44:49 on Dec 09,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# Loading sv_std.std
+# Loading work.apb_top_sv_unit(fast)
+# Loading work.apb_tb_top(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# Sv_Seed = 887680893
+# None
+# .main_pane.wave.interior.cs.body.pw.wf
+# [scb] [time=45] [WRITE]  addr=1 pwdata=1
+# [scb] [time=85] [READ PASS] addr=3 expected=0 actual=0  pass_count=1 fail_count=0
+# [scb] [time=125] [WRITE]  addr=3 pwdata=2
+# [scb] [time=165] [READ PASS] addr=3 expected=2 actual=2  pass_count=2 fail_count=0
+# [scb] [time=205] [WRITE]  addr=2 pwdata=2
+# [scb] [time=245] [READ PASS] addr=0 expected=0 actual=0  pass_count=3 fail_count=0
+# [scb] [time=285] [WRITE]  addr=2 pwdata=0
+# [scb] [time=325] [READ PASS] addr=0 expected=0 actual=0  pass_count=4 fail_count=0
+# [scb] [time=365] [WRITE]  addr=2 pwdata=1
+# [scb] [time=405] [READ PASS] addr=0 expected=0 actual=0  pass_count=5 fail_count=0
+# ** Note: $finish    : apb_tb_top.sv(51)
+#    Time: 5 us  Iteration: 0  Instance: /apb_tb_top
+# 1
+# Break in Module apb_tb_top at apb_tb_top.sv line 51
+# Start time: 17:44:59 on Dec 09,2026
+# QuestaSim-64 vcover 10.4e Coverage Utility 2016.04 Apr  9 2016
+# vcover report -details -cvg -assert -codeAll -file coverage_report.txt apb_cov.ucdb 
+# End time: 17:44:59 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# +--------------------------------------------------------------------------------------------------------------+
+# |                                   UNIFIED VERIFICATION COVERAGE SUMMARY                                      |
+# +--------------------------------------------------------------------------------------------------------------+
+# | 1. CODE COVERAGE (by file)                                                                                   |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | File               | Statement     | Branch        | Condition     | Expression    | FSM      | Toggle           |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | apb_bfm.sv         | 100.0% (25/25) | 100.0% (4/4)  | -             | -             | -        | -                |
+# | apb_config_db.sv   | 100.0% (2/2)  | -             | -             | -             | -        | -                |
+# | apb_dut.sv         | 100.0% (11/11) | 100.0% (5/5)  | 100.0% (2/2)  | -             | -        | 80.7% (21/26)    |
+# | apb_env.sv         | 100.0% (8/8)  | -             | -             | -             | -        | -                |
+# | apb_genrator.sv    | 33.3% (7/21)  | 20.0% (3/15)  | -             | -             | -        | -                |
+# | apb_interface.sv   | 100.0% (23/23) | -             | -             | -             | -        | 80.7% (21/26)    |
+# | apb_monitor.sv     | 100.0% (16/16) | 100.0% (2/2)  | 100.0% (3/3)  | -             | -        | -                |
+# | apb_scoreboard.sv  | 83.3% (10/12) | 66.6% (2/3)   | -             | -             | -        | -                |
+# | apb_tb_top.sv      | 66.6% (12/18) | 25.0% (1/4)   | -             | -             | -        | 75.0% (3/4)      |
+# | apb_test.sv        | 31.5% (6/19)  | -             | -             | -             | -        | -                |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | TOTAL (All Files)  | 77.4% (120/155) | 51.5% (17/33) | 100.0% (5/5)  | -             | -        | 80.4% (45/56)    |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | 2. FUNCTIONAL COVERAGE (Covergroups)                                                                         |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | Covergroup / Coverpoint / Cross                   | Type       | Bins Hit  | % Covered    | Status           |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | /apb_top_sv_unit/apb_monitor/apb_cg               | Covergroup | 17/24     | 72.9%        | Uncovered        |
+# | apb_cg::cp_addr                                   | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cp_write                                  | Coverpoint | 2/2       | 100.0%       | Covered          |
+# | apb_cg::cp_wdata                                  | Coverpoint | 3/4       | 75.0%        | Uncovered        |
+# | apb_cg::cp_rdata                                  | Coverpoint | 2/4       | 50.0%        | Uncovered        |
+# | apb_cg::cp_err                                    | Coverpoint | 1/2       | 50.0%        | Uncovered        |
+# | apb_cg::cx_addr_rw                                | Cross      | 5/8       | 62.5%        | Uncovered        |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | 3. ASSERTION COVERAGE (SVA)                                                                                  |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | Assertion Name                            | Location                | Pass       | Fail       | Status       |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | assert__prdata_no_x                       | apb_interface.sv(124)   | 5          | 0          | PASS         |
+# | assert__pready_no_x                       | apb_interface.sv(116)   | 20         | 0          | PASS         |
+# | assert__for_write_no_x                    | apb_interface.sv(108)   | 30         | 0          | PASS         |
+# | assert__p_cntrl_no_x                      | apb_interface.sv(100)   | 499        | 0          | PASS         |
+# | assert__stable_access                     | apb_interface.sv(92)    | 20         | 0          | PASS         |
+# | assert__access_done                       | apb_interface.sv(84)    | 10         | 0          | PASS         |
+# | assert__hold_state                        | apb_interface.sv(76)    | 10         | 0          | PASS         |
+# | assert__setup_to_access                   | apb_interface.sv(68)    | 10         | 0          | PASS         |
+# | assert__setup_state                       | apb_interface.sv(60)    | 10         | 0          | PASS         |
+# | assert__penable_wo_pselx                  | apb_interface.sv(52)    | 20         | 0          | PASS         |
+# | assert__p_reset_idle                      | apb_interface.sv(44)    | 1          | 0          | PASS         |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | 4. OVERALL SUMMARY                                                                                           |
+# +--------------------------------------------------------------------------------------------------------------+
+# | DUT (apb_dut.sv) Code    : Stmt=100.0% (11/11) | Branch=100.0% (5/5) | Cond=100.0% (2/2) | Toggle=80.7% (21/26) |
+# | Total Code Coverage      : 77.3% (All Files)                                                                 |
+# | Total Functional Coverage: 72.9% (Covergroup types: 1)                                                       |
+# | Total SVA Assertions     : 11 total, 0 failed                                                                |
+# | Detailed Report File     : coverage_report.txt                                                               |
+# +--------------------------------------------------------------------------------------------------------------+
+# 
+do run.do
+# End time: 17:57:51 on Dec 09,2026, Elapsed time: 0:13:02
+# Errors: 0, Warnings: 95
+# QuestaSim-64 vlog 10.4e Compiler 2016.04 Apr  9 2016
+# Start time: 17:57:51 on Dec 09,2026
+# vlog -reportprogress 300 -sv "+acc" "+cover=bcefst" apb_top.sv 
+# -- Compiling module apb_slave
+# -- Compiling interface apb_interface
+# -- Compiling package apb_top_sv_unit
+# -- Compiling module apb_tb_top
+# 
+# Top level modules:
+# 	apb_tb_top
+# End time: 17:57:51 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_tb_top 
+# Start time: 17:57:51 on Dec 09,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# ** Warning: (vopt-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+# 
+# Loading sv_std.std
+# Loading work.apb_top_sv_unit(fast)
+# Loading work.apb_tb_top(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# Sv_Seed = 759790073
+# None
+# .main_pane.wave.interior.cs.body.pw.wf
+# [scb] [time=45] [WRITE]  addr=1 pwdata=2
+# [scb] [time=85] [READ PASS] addr=1 expected=2 actual=2  pass_count=1 fail_count=0
+# [scb] [time=125] [WRITE]  addr=0 pwdata=1
+# [scb] [time=165] [READ PASS] addr=3 expected=0 actual=0  pass_count=2 fail_count=0
+# [scb] [time=205] [WRITE]  addr=2 pwdata=0
+# [scb] [time=245] [READ PASS] addr=2 expected=0 actual=0  pass_count=3 fail_count=0
+# [scb] [time=285] [WRITE]  addr=1 pwdata=0
+# [scb] [time=325] [READ PASS] addr=3 expected=0 actual=0  pass_count=4 fail_count=0
+# [scb] [time=365] [WRITE]  addr=1 pwdata=2
+# [scb] [time=405] [READ PASS] addr=0 expected=1 actual=1  pass_count=5 fail_count=0
+# ** Note: $finish    : apb_tb_top.sv(51)
+#    Time: 5 us  Iteration: 0  Instance: /apb_tb_top
+# 1
+# Break in Module apb_tb_top at apb_tb_top.sv line 51
+# Start time: 17:58:05 on Dec 09,2026
+# QuestaSim-64 vcover 10.4e Coverage Utility 2016.04 Apr  9 2016
+# vcover report -details -cvg -assert -codeAll -file coverage_report.txt apb_cov.ucdb 
+# End time: 17:58:05 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# +--------------------------------------------------------------------------------------------------------------+
+# |                                   UNIFIED VERIFICATION COVERAGE SUMMARY                                      |
+# +--------------------------------------------------------------------------------------------------------------+
+# | 1. CODE COVERAGE (by file)                                                                                   |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | File               | Statement     | Branch        | Condition     | Expression    | FSM      | Toggle           |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | apb_bfm.sv         | 100.0% (25/25) | 100.0% (4/4)  | -             | -             | -        | -                |
+# | apb_config_db.sv   | 100.0% (2/2)  | -             | -             | -             | -        | -                |
+# | apb_dut.sv         | 100.0% (11/11) | 100.0% (5/5)  | 100.0% (2/2)  | -             | -        | 84.6% (22/26)    |
+# | apb_env.sv         | 100.0% (8/8)  | -             | -             | -             | -        | -                |
+# | apb_genrator.sv    | 33.3% (7/21)  | 20.0% (3/15)  | -             | -             | -        | -                |
+# | apb_interface.sv   | 100.0% (23/23) | -             | -             | -             | -        | 84.6% (22/26)    |
+# | apb_monitor.sv     | 100.0% (16/16) | 100.0% (2/2)  | 100.0% (3/3)  | -             | -        | -                |
+# | apb_scoreboard.sv  | 83.3% (10/12) | 66.6% (2/3)   | -             | -             | -        | -                |
+# | apb_tb_top.sv      | 66.6% (12/18) | 25.0% (1/4)   | -             | -             | -        | 75.0% (3/4)      |
+# | apb_test.sv        | 31.5% (6/19)  | -             | -             | -             | -        | -                |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | TOTAL (All Files)  | 77.4% (120/155) | 51.5% (17/33) | 100.0% (5/5)  | -             | -        | 83.9% (47/56)    |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | 2. FUNCTIONAL COVERAGE (Covergroups)                                                                         |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | Covergroup / Coverpoint / Cross                   | Type       | Bins Hit  | % Covered    | Status           |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | /apb_top_sv_unit/apb_monitor/apb_cg               | Covergroup | 20/24     | 81.2%        | Uncovered        |
+# | apb_cg::cp_addr                                   | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cp_write                                  | Coverpoint | 2/2       | 100.0%       | Covered          |
+# | apb_cg::cp_wdata                                  | Coverpoint | 3/4       | 75.0%        | Uncovered        |
+# | apb_cg::cp_rdata                                  | Coverpoint | 3/4       | 75.0%        | Uncovered        |
+# | apb_cg::cp_err                                    | Coverpoint | 1/2       | 50.0%        | Uncovered        |
+# | apb_cg::cx_addr_rw                                | Cross      | 7/8       | 87.5%        | Uncovered        |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | 3. ASSERTION COVERAGE (SVA)                                                                                  |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | Assertion Name                            | Location                | Pass       | Fail       | Status       |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | assert__prdata_no_x                       | apb_interface.sv(124)   | 5          | 0          | PASS         |
+# | assert__pready_no_x                       | apb_interface.sv(116)   | 20         | 0          | PASS         |
+# | assert__for_write_no_x                    | apb_interface.sv(108)   | 30         | 0          | PASS         |
+# | assert__p_cntrl_no_x                      | apb_interface.sv(100)   | 499        | 0          | PASS         |
+# | assert__stable_access                     | apb_interface.sv(92)    | 20         | 0          | PASS         |
+# | assert__access_done                       | apb_interface.sv(84)    | 10         | 0          | PASS         |
+# | assert__hold_state                        | apb_interface.sv(76)    | 10         | 0          | PASS         |
+# | assert__setup_to_access                   | apb_interface.sv(68)    | 10         | 0          | PASS         |
+# | assert__setup_state                       | apb_interface.sv(60)    | 10         | 0          | PASS         |
+# | assert__penable_wo_pselx                  | apb_interface.sv(52)    | 20         | 0          | PASS         |
+# | assert__p_reset_idle                      | apb_interface.sv(44)    | 1          | 0          | PASS         |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | 4. OVERALL SUMMARY                                                                                           |
+# +--------------------------------------------------------------------------------------------------------------+
+# | DUT (apb_dut.sv) Code    : Stmt=100.0% (11/11) | Branch=100.0% (5/5) | Cond=100.0% (2/2) | Toggle=84.6% (22/26) |
+# | Total Code Coverage      : 78.2% (All Files)                                                                 |
+# | Total Functional Coverage: 81.2% (Covergroup types: 1)                                                       |
+# | Total SVA Assertions     : 11 total, 0 failed                                                                |
+# | Detailed Report File     : coverage_report.txt                                                               |
+# +--------------------------------------------------------------------------------------------------------------+
+# 
+do regression_run.do
+# End time: 17:59:05 on Dec 09,2026, Elapsed time: 0:01:14
+# Errors: 0, Warnings: 95
+# QuestaSim-64 vlog 10.4e Compiler 2016.04 Apr  9 2016
+# Start time: 17:59:05 on Dec 09,2026
+# vlog -reportprogress 300 -sv "+acc" "+cover=bcefst" apb_top.sv 
+# -- Compiling module apb_slave
+# -- Compiling interface apb_interface
+# -- Compiling package apb_top_sv_unit
+# -- Compiling module apb_tb_top
+# 
+# Top level modules:
+# 	apb_tb_top
+# End time: 17:59:05 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# ========================================
+#  Running Test: WRITE_ONLY
+# ========================================
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_tb_top "+WRITE_ONLY" 
+# Start time: 17:59:05 on Dec 09,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# 
+# Loading sv_std.std
+# Loading work.apb_top_sv_unit(fast)
+# Loading work.apb_tb_top(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# Sv_Seed = 264846733
+# [scb] [time=45] [WRITE]  addr=0 pwdata=3
+# [scb] [time=85] [WRITE]  addr=1 pwdata=3
+# [scb] [time=125] [WRITE]  addr=1 pwdata=3
+# [scb] [time=165] [WRITE]  addr=0 pwdata=1
+# [scb] [time=205] [WRITE]  addr=3 pwdata=2
+# [scb] [time=245] [WRITE]  addr=0 pwdata=0
+# [scb] [time=285] [WRITE]  addr=3 pwdata=2
+# [scb] [time=325] [WRITE]  addr=3 pwdata=3
+# [scb] [time=365] [WRITE]  addr=3 pwdata=1
+# [scb] [time=405] [WRITE]  addr=3 pwdata=1
+# ** Note: $finish    : apb_tb_top.sv(51)
+#    Time: 5 us  Iteration: 0  Instance: /apb_tb_top
+# Break in Module apb_tb_top at apb_tb_top.sv line 51
+# End time: 17:59:17 on Dec 09,2026, Elapsed time: 0:00:12
+# Errors: 0, Warnings: 47
+# ========================================
+#  Running Test: READ_ONLY
+# ========================================
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_tb_top "+READ_ONLY" 
+# Start time: 17:59:18 on Dec 09,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# 
+# Loading sv_std.std
+# Loading work.apb_top_sv_unit(fast)
+# Loading work.apb_tb_top(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# Sv_Seed = 1120495857
+# [scb] [time=45] [READ PASS] addr=0 expected=0 actual=0  pass_count=1 fail_count=0
+# [scb] [time=85] [READ PASS] addr=0 expected=0 actual=0  pass_count=2 fail_count=0
+# [scb] [time=125] [READ PASS] addr=1 expected=0 actual=0  pass_count=3 fail_count=0
+# [scb] [time=165] [READ PASS] addr=0 expected=0 actual=0  pass_count=4 fail_count=0
+# [scb] [time=205] [READ PASS] addr=3 expected=0 actual=0  pass_count=5 fail_count=0
+# [scb] [time=245] [READ PASS] addr=1 expected=0 actual=0  pass_count=6 fail_count=0
+# [scb] [time=285] [READ PASS] addr=3 expected=0 actual=0  pass_count=7 fail_count=0
+# [scb] [time=325] [READ PASS] addr=1 expected=0 actual=0  pass_count=8 fail_count=0
+# [scb] [time=365] [READ PASS] addr=0 expected=0 actual=0  pass_count=9 fail_count=0
+# [scb] [time=405] [READ PASS] addr=1 expected=0 actual=0  pass_count=10 fail_count=0
+# ** Note: $finish    : apb_tb_top.sv(51)
+#    Time: 5 us  Iteration: 0  Instance: /apb_tb_top
+# Break in Module apb_tb_top at apb_tb_top.sv line 51
+# End time: 17:59:30 on Dec 09,2026, Elapsed time: 0:00:12
+# Errors: 0, Warnings: 47
+# ========================================
+#  Running Test: WR_RD
+# ========================================
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_tb_top "+WR_RD" 
+# Start time: 17:59:30 on Dec 09,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# 
+# Loading sv_std.std
+# Loading work.apb_top_sv_unit(fast)
+# Loading work.apb_tb_top(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# Sv_Seed = 597949
+# [scb] [time=45] [WRITE]  addr=1 pwdata=2
+# [scb] [time=85] [READ PASS] addr=1 expected=2 actual=2  pass_count=1 fail_count=0
+# [scb] [time=125] [WRITE]  addr=3 pwdata=3
+# [scb] [time=165] [READ PASS] addr=3 expected=3 actual=3  pass_count=2 fail_count=0
+# [scb] [time=205] [WRITE]  addr=0 pwdata=0
+# [scb] [time=245] [READ PASS] addr=1 expected=2 actual=2  pass_count=3 fail_count=0
+# [scb] [time=285] [WRITE]  addr=0 pwdata=2
+# [scb] [time=325] [READ PASS] addr=0 expected=2 actual=2  pass_count=4 fail_count=0
+# [scb] [time=365] [WRITE]  addr=1 pwdata=3
+# [scb] [time=405] [READ PASS] addr=2 expected=0 actual=0  pass_count=5 fail_count=0
+# ** Note: $finish    : apb_tb_top.sv(51)
+#    Time: 5 us  Iteration: 0  Instance: /apb_tb_top
+# Break in Module apb_tb_top at apb_tb_top.sv line 51
+# End time: 17:59:43 on Dec 09,2026, Elapsed time: 0:00:13
+# Errors: 0, Warnings: 47
+# ========================================
+#  Running Test: MIXED
+# ========================================
+# vsim -voptargs=""+acc"" -coverage -assertdebug -sv_seed random work.apb_tb_top "+MIXED" 
+# Start time: 17:59:43 on Dec 09,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# 
+# Loading sv_std.std
+# Loading work.apb_top_sv_unit(fast)
+# Loading work.apb_tb_top(fast)
+# Loading work.apb_slave(fast)
+# Loading work.apb_interface(fast__1)
+# Loading work.apb_interface(fast)
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(21): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(31): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(43): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(38): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(36): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(35): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(34): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_monitor.sv(32): A modport ('MONITOR') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(36): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(34): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(32): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(27): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(25): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(24): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(23): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(22): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(14): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(13): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(12): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(11): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(10): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# ** Warning: (vsim-8637) apb_bfm.sv(9): A modport ('DRIVER') should not be used in a hierarchical path.
+#    Time: 0 ns  Iteration: 0  Region: /apb_top_sv_unit File: apb_transaction.sv
+# Sv_Seed = 1516840361
+# [scb] [time=45] [WRITE]  addr=1 pwdata=2
+# [scb] [time=85] [WRITE]  addr=2 pwdata=0
+# [scb] [time=125] [WRITE]  addr=1 pwdata=2
+# [scb] [time=165] [WRITE]  addr=0 pwdata=1
+# [scb] [time=205] [WRITE]  addr=1 pwdata=3
+# [scb] [time=245] [WRITE]  addr=2 pwdata=2
+# [scb] [time=285] [WRITE]  addr=2 pwdata=3
+# [scb] [time=325] [WRITE]  addr=3 pwdata=3
+# [scb] [time=365] [READ PASS] addr=2 expected=3 actual=3  pass_count=1 fail_count=0
+# [scb] [time=405] [READ PASS] addr=2 expected=3 actual=3  pass_count=2 fail_count=0
+# [scb] [time=445] [READ PASS] addr=1 expected=3 actual=3  pass_count=3 fail_count=0
+# [scb] [time=485] [WRITE]  addr=2 pwdata=2
+# [scb] [time=525] [WRITE]  addr=0 pwdata=2
+# [scb] [time=565] [WRITE]  addr=2 pwdata=0
+# [scb] [time=605] [READ PASS] addr=1 expected=3 actual=3  pass_count=4 fail_count=0
+# ** Note: $finish    : apb_tb_top.sv(51)
+#    Time: 5 us  Iteration: 0  Instance: /apb_tb_top
+# Break in Module apb_tb_top at apb_tb_top.sv line 51
+# End time: 17:59:55 on Dec 09,2026, Elapsed time: 0:00:12
+# Errors: 0, Warnings: 47
+# QuestaSim-64 vcover 10.4e Coverage Utility 2016.04 Apr  9 2016
+# Start time: 17:59:55 on Dec 09,2026
+# vcover merge merged_regression.ucdb WRITE_ONLY.ucdb READ_ONLY.ucdb WR_RD.ucdb MIXED.ucdb 
+# Merging file WRITE_ONLY.ucdb
+# Merging file READ_ONLY.ucdb
+# Merging file WR_RD.ucdb
+# Merging file MIXED.ucdb
+# Writing merged result to merged_regression.ucdb
+# 
+# End time: 17:59:56 on Dec 09,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Start time: 17:59:56 on Dec 09,2026
+# QuestaSim-64 vcover 10.4e Coverage Utility 2016.04 Apr  9 2016
+# vcover report -details -cvg -assert -codeAll -file regression_coverage_report.txt merged_regression.ucdb 
+# End time: 17:59:56 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# +--------------------------------------------------------------------------------------------------------------+
+# |                                   UNIFIED VERIFICATION COVERAGE SUMMARY                                      |
+# +--------------------------------------------------------------------------------------------------------------+
+# | 1. CODE COVERAGE (by file)                                                                                   |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | File               | Statement     | Branch        | Condition     | Expression    | FSM      | Toggle           |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | apb_bfm.sv         | 100.0% (25/25) | 100.0% (4/4)  | -             | -             | -        | -                |
+# | apb_config_db.sv   | 100.0% (2/2)  | -             | -             | -             | -        | -                |
+# | apb_dut.sv         | 100.0% (11/11) | 100.0% (5/5)  | 100.0% (2/2)  | -             | -        | 88.4% (23/26)    |
+# | apb_env.sv         | 100.0% (8/8)  | -             | -             | -             | -        | -                |
+# | apb_genrator.sv    | 76.1% (16/21) | 60.0% (9/15)  | -             | -             | -        | -                |
+# | apb_interface.sv   | 100.0% (23/23) | -             | -             | -             | -        | 88.4% (23/26)    |
+# | apb_monitor.sv     | 100.0% (16/16) | 100.0% (2/2)  | 100.0% (3/3)  | -             | -        | -                |
+# | apb_scoreboard.sv  | 83.3% (10/12) | 66.6% (2/3)   | -             | -             | -        | -                |
+# | apb_tb_top.sv      | 100.0% (18/18) | 100.0% (4/4)  | -             | -             | -        | 75.0% (3/4)      |
+# | apb_test.sv        | 94.7% (18/19) | -             | -             | -             | -        | -                |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | TOTAL (All Files)  | 94.8% (147/155) | 78.8% (26/33) | 100.0% (5/5)  | -             | -        | 87.5% (49/56)    |
+# +--------------------+---------------+---------------+---------------+---------------+----------+------------------+
+# | 2. FUNCTIONAL COVERAGE (Covergroups)                                                                         |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | Covergroup / Coverpoint / Cross                   | Type       | Bins Hit  | % Covered    | Status           |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | /apb_top_sv_unit/apb_monitor/apb_cg               | Covergroup | 22/24     | 87.5%        | Uncovered        |
+# | apb_cg::cp_addr                                   | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cp_write                                  | Coverpoint | 2/2       | 100.0%       | Covered          |
+# | apb_cg::cp_wdata                                  | Coverpoint | 4/4       | 100.0%       | Covered          |
+# | apb_cg::cp_rdata                                  | Coverpoint | 3/4       | 75.0%        | Uncovered        |
+# | apb_cg::cp_err                                    | Coverpoint | 1/2       | 50.0%        | Uncovered        |
+# | apb_cg::cx_addr_rw                                | Cross      | 8/8       | 100.0%       | Covered          |
+# +---------------------------------------------------+------------+-----------+--------------+------------------+
+# | 3. ASSERTION COVERAGE (SVA)                                                                                  |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | Assertion Name                            | Location                | Pass       | Fail       | Status       |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | assert__prdata_no_x                       | apb_interface.sv(124)   | 19         | 0          | PASS         |
+# | assert__pready_no_x                       | apb_interface.sv(116)   | 90         | 0          | PASS         |
+# | assert__for_write_no_x                    | apb_interface.sv(108)   | 135        | 0          | PASS         |
+# | assert__p_cntrl_no_x                      | apb_interface.sv(100)   | 1996       | 0          | PASS         |
+# | assert__stable_access                     | apb_interface.sv(92)    | 90         | 0          | PASS         |
+# | assert__access_done                       | apb_interface.sv(84)    | 45         | 0          | PASS         |
+# | assert__hold_state                        | apb_interface.sv(76)    | 45         | 0          | PASS         |
+# | assert__setup_to_access                   | apb_interface.sv(68)    | 45         | 0          | PASS         |
+# | assert__setup_state                       | apb_interface.sv(60)    | 45         | 0          | PASS         |
+# | assert__penable_wo_pselx                  | apb_interface.sv(52)    | 90         | 0          | PASS         |
+# | assert__p_reset_idle                      | apb_interface.sv(44)    | 4          | 0          | PASS         |
+# +-------------------------------------------+-------------------------+------------+------------+--------------+
+# | 4. OVERALL SUMMARY                                                                                           |
+# +--------------------------------------------------------------------------------------------------------------+
+# | DUT (apb_dut.sv) Code    : Stmt=100.0% (11/11) | Branch=100.0% (5/5) | Cond=100.0% (2/2) | Toggle=88.4% (23/26) |
+# | Total Code Coverage      : 90.2% (All Files)                                                                 |
+# | Total Functional Coverage: 87.5% (Covergroup types: 1)                                                       |
+# | Total SVA Assertions     : 11 total, 0 failed                                                                |
+# | Detailed Report File     : regression_coverage_report.txt                                                    |
+# +--------------------------------------------------------------------------------------------------------------+
+# 
+# .main_pane.transcript.interior.cs.body.t

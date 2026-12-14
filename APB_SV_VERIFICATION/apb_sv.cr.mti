@@ -1,0 +1,11 @@
+C:/CODING/APB_SV_VERIFICATION/apb_top.sv {1 {vlog -work work -vopt -sv -stats=none C:/CODING/APB_SV_VERIFICATION/apb_top.sv
+QuestaSim-64 vlog 10.4e Compiler 2016.04 Apr  9 2016
+-- Compiling module apb_slave
+-- Compiling interface apb_interface
+-- Compiling package apb_top_sv_unit
+-- Compiling module apb_tb_top
+
+Top level modules:
+	apb_tb_top
+
+} {} {}}
